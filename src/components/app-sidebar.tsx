@@ -34,7 +34,7 @@ const data = {
       ),
     },
     {
-      title: "Products",
+      title: "Produk",
       url: "/dashboard/products",
       icon: (
         <PackageIcon
@@ -42,7 +42,7 @@ const data = {
       ),
     },
     {
-      title: "Analytics",
+      title: "Analitik",
       url: "/dashboard/analytics",
       icon: (
         <ChartBarIcon
@@ -50,7 +50,7 @@ const data = {
       ),
     },
     {
-      title: "Orders",
+      title: "Pesanan",
       url: "/dashboard/orders",
       icon: (
         <ShoppingCartIcon
@@ -58,7 +58,7 @@ const data = {
       ),
     },
     {
-      title: "Users",
+      title: "Pengguna",
       url: "/dashboard/users",
       icon: (
         <UsersIcon
@@ -68,7 +68,7 @@ const data = {
   ],
   navClouds: [
     {
-      title: "Capture",
+      title: "Pengambilan",
       icon: (
         <CameraIcon
         />
@@ -77,11 +77,11 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Active Proposals",
+          title: "Proposal Aktif",
           url: "#",
         },
         {
-          title: "Archived",
+          title: "Diarsipkan",
           url: "#",
         },
       ],
@@ -95,17 +95,17 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Active Proposals",
+          title: "Proposal Aktif",
           url: "#",
         },
         {
-          title: "Archived",
+          title: "Diarsipkan",
           url: "#",
         },
       ],
     },
     {
-      title: "Prompts",
+      title: "Perintah",
       icon: (
         <FileTextIcon
         />
@@ -113,11 +113,11 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Active Proposals",
+          title: "Proposal Aktif",
           url: "#",
         },
         {
-          title: "Archived",
+          title: "Diarsipkan",
           url: "#",
         },
       ],
@@ -125,7 +125,7 @@ const data = {
   ],
   navSecondary: [
     {
-      title: "Settings",
+      title: "Pengaturan",
       url: "/dashboard/settings",
       icon: (
         <Settings2Icon
@@ -133,7 +133,7 @@ const data = {
       ),
     },
     {
-      title: "Get Help",
+      title: "Bantuan",
       url: "#",
       icon: (
         <CircleHelpIcon
@@ -141,7 +141,7 @@ const data = {
       ),
     },
     {
-      title: "Search",
+      title: "Cari",
       url: "#",
       icon: (
         <SearchIcon
@@ -159,7 +159,7 @@ const data = {
       ),
     },
     {
-      name: "Customers",
+      name: "Pelanggan",
       url: "/dashboard/customers",
       icon: (
         <UserRoundIcon

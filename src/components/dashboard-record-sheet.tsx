@@ -5,6 +5,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { getStatusLabel } from "@/components/table-toolbar";
 import {
   Select,
   SelectContent,
@@ -116,7 +117,7 @@ export function DashboardRecordSheet<TRecord extends object>({
                             }))
                           }
                           items={(field.options ?? []).map((option) => ({
-                            label: option,
+                            label: getStatusLabel(option),
                             value: option,
                           }))}
                         >
@@ -127,7 +128,7 @@ export function DashboardRecordSheet<TRecord extends object>({
                             <SelectGroup>
                               {field.options?.map((option) => (
                                 <SelectItem key={option} value={option}>
-                                  {option}
+                                  {getStatusLabel(option)}
                                 </SelectItem>
                               ))}
                             </SelectGroup>
@@ -155,10 +156,10 @@ export function DashboardRecordSheet<TRecord extends object>({
           <SheetFooter>
             {isView ? (
               <Button type="button" onClick={() => onOpenChange(false)}>
-                Close
+                Tutup
               </Button>
             ) : (
-              <Button type="submit">Save Changes</Button>
+              <Button type="submit">Simpan Perubahan</Button>
             )}
           </SheetFooter>
         </form>

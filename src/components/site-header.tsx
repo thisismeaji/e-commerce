@@ -15,14 +15,14 @@ import { usePathname } from "next/navigation"
 
 const pageNames: Record<string, string> = {
   "/dashboard": "Dashboard",
-  "/dashboard/products": "Products",
-  "/dashboard/analytics": "Analytics",
-  "/dashboard/customers": "Customers",
+  "/dashboard/products": "Produk",
+  "/dashboard/analytics": "Analitik",
+  "/dashboard/customers": "Pelanggan",
   "/dashboard/blog": "Blog",
-  "/dashboard/blog/post": "Post",
-  "/dashboard/orders": "Orders",
-  "/dashboard/users": "Users",
-  "/dashboard/settings": "Settings",
+  "/dashboard/blog/post": "Artikel",
+  "/dashboard/orders": "Pesanan",
+  "/dashboard/users": "Pengguna",
+  "/dashboard/settings": "Pengaturan",
 }
 
 export function SiteHeader() {
@@ -62,7 +62,7 @@ export function SiteHeader() {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>Product Detail</BreadcrumbPage>
+                  <BreadcrumbPage>Detail Produk</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             ) : (

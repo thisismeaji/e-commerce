@@ -23,38 +23,39 @@ import {
 } from "@/lib/dashboard-dummy-data";
 import { TableRowActions } from "@/components/table-row-actions";
 import { toast } from "sonner";
+import { getStatusLabel } from "@/components/table-toolbar";
 
 const productTableHeaders = [
-  "Product ID",
-  "Product Name",
-  "Category",
-  "Price",
-  "Stock",
+  "ID Produk",
+  "Nama Produk",
+  "Kategori",
+  "Harga",
+  "Stok",
   "Status",
-  "Created Date",
-  "Action",
+  "Tanggal Dibuat",
+  "Aksi",
 ];
 
 const productActions = [
-  { label: "Edit" },
-  { label: "View" },
-  { label: "Delete", destructive: true },
+  { label: "Ubah" },
+  { label: "Lihat" },
+  { label: "Hapus", destructive: true },
 ];
 
 const productFields: RecordField<Product>[] = [
-  { key: "id", label: "Product ID" },
-  { key: "imageUrl", label: "Product Image URL" },
-  { key: "name", label: "Product Name" },
-  { key: "category", label: "Category" },
-  { key: "price", label: "Price", type: "number" },
-  { key: "stock", label: "Stock", type: "number" },
+  { key: "id", label: "ID Produk" },
+  { key: "imageUrl", label: "URL Gambar Produk" },
+  { key: "name", label: "Nama Produk" },
+  { key: "category", label: "Kategori" },
+  { key: "price", label: "Harga", type: "number" },
+  { key: "stock", label: "Stok", type: "number" },
   {
     key: "status",
     label: "Status",
     type: "select",
     options: ["Active", "Draft", "Out of Stock"],
   },
-  { key: "createdDate", label: "Created Date", type: "date" },
+  { key: "createdDate", label: "Tanggal Dibuat", type: "date" },
 ];
 
 export function ProductsTable({ products }: { products: Product[] }) {
@@ -77,21 +78,21 @@ export function ProductsTable({ products }: { products: Product[] }) {
         record.id === nextRecord.id ? nextRecord : record
       )
     );
-    toast.success("Product updated.");
+    toast.success("Produk diperbarui.");
   }
 
   function deleteRecord(record: Product) {
     setRecords((current) =>
       current.filter((currentRecord) => currentRecord.id !== record.id)
     );
-    toast.success("Product deleted.");
+    toast.success("Produk dihapus.");
   }
 
   return (
     <div className="flex flex-col gap-4">
       <TableToolbar
         columns={productTableHeaders}
-        addLabel="Add Product"
+        addLabel="Tambah Produk"
         formType="product"
       />
       <div className="overflow-hidden rounded-lg border">
@@ -122,7 +123,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                   <TableCell>{formatCurrency(product.price)}</TableCell>
                   <TableCell>{product.stock}</TableCell>
                   <TableCell>
-                    <Badge variant="outline">{product.status}</Badge>
+                    <Badge variant="outline">{getStatusLabel(product.status)}</Badge>
                   </TableCell>
                   <TableCell>{product.createdDate}</TableCell>
                   <TableCell>
@@ -151,7 +152,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                   colSpan={productTableHeaders.length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No products.
+                  Tidak ada produk.
                 </TableCell>
               </TableRow>
             )}
@@ -161,11 +162,11 @@ export function ProductsTable({ products }: { products: Product[] }) {
       <DashboardRecordSheet
         open={isSheetOpen}
         mode={sheetMode}
-        title={sheetMode === "edit" ? "Edit Product" : "View Product"}
+        title={sheetMode === "edit" ? "Ubah Produk" : "Lihat Produk"}
         description={
           sheetMode === "edit"
-            ? "Update product information."
-            : "Product information detail."
+            ? "Perbarui informasi produk."
+            : "Detail informasi produk."
         }
         fields={productFields}
         record={selectedRecord}

@@ -22,36 +22,37 @@ import {
 } from "@/lib/dashboard-dummy-data";
 import { TableRowActions } from "@/components/table-row-actions";
 import { toast } from "sonner";
+import { getStatusLabel } from "@/components/table-toolbar";
 
 const orderTableHeaders = [
-  "Order ID",
-  "Customer",
-  "Product",
-  "Date",
-  "Payment Status",
-  "Order Status",
-  "Total Amount",
-  "Action",
+  "ID Pesanan",
+  "Pelanggan",
+  "Produk",
+  "Tanggal",
+  "Status Pembayaran",
+  "Status Pesanan",
+  "Total Harga",
+  "Aksi",
 ];
 
 const orderFields: RecordField<EnrichedOrder>[] = [
-  { key: "id", label: "Order ID" },
-  { key: "customerName", label: "Customer" },
-  { key: "productName", label: "Product" },
-  { key: "date", label: "Date", type: "date" },
+  { key: "id", label: "ID Pesanan" },
+  { key: "customerName", label: "Pelanggan" },
+  { key: "productName", label: "Produk" },
+  { key: "date", label: "Tanggal", type: "date" },
   {
     key: "paymentStatus",
-    label: "Payment Status",
+    label: "Status Pembayaran",
     type: "select",
     options: ["Paid", "Pending", "Failed", "Refunded"],
   },
   {
     key: "orderStatus",
-    label: "Order Status",
+    label: "Status Pesanan",
     type: "select",
     options: ["Processing", "Delivered", "Completed", "Cancelled"],
   },
-  { key: "totalAmount", label: "Total Amount", type: "number" },
+  { key: "totalAmount", label: "Total Harga", type: "number" },
 ];
 
 export function OrdersTable({
@@ -77,21 +78,21 @@ export function OrdersTable({
         record.id === nextRecord.id ? nextRecord : record
       )
     );
-    toast.success("Order updated.");
+    toast.success("Pesanan diperbarui.");
   }
 
   function deleteRecord(record: EnrichedOrder) {
     setRecords((current) =>
       current.filter((currentRecord) => currentRecord.id !== record.id)
     );
-    toast.success("Order deleted.");
+    toast.success("Pesanan dihapus.");
   }
 
   return (
     <div className="flex flex-col gap-4">
       <TableToolbar
         columns={orderTableHeaders}
-        addLabel="Add Order"
+        addLabel="Tambah Pesanan"
         formType="order"
       />
       <div className="overflow-hidden rounded-lg border">
@@ -114,25 +115,25 @@ export function OrdersTable({
                   <TableCell>{order.productName}</TableCell>
                   <TableCell>{order.date}</TableCell>
                   <TableCell>
-                    <Badge variant="outline">{order.paymentStatus}</Badge>
+                    <Badge variant="outline">{getStatusLabel(order.paymentStatus)}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline">{order.orderStatus}</Badge>
+                    <Badge variant="outline">{getStatusLabel(order.orderStatus)}</Badge>
                   </TableCell>
                   <TableCell>{formatCurrency(order.totalAmount)}</TableCell>
                   <TableCell>
                     <TableRowActions
                       actions={[
                         {
-                          label: "Edit",
+                          label: "Ubah",
                           onSelect: () => openRecord(order, "edit"),
                         },
                         {
-                          label: "View",
+                          label: "Lihat",
                           onSelect: () => openRecord(order, "view"),
                         },
                         {
-                          label: "Delete",
+                          label: "Hapus",
                           destructive: true,
                           onSelect: () => deleteRecord(order),
                         },
@@ -147,7 +148,7 @@ export function OrdersTable({
                   colSpan={orderTableHeaders.length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No orders.
+                  Tidak ada pesanan.
                 </TableCell>
               </TableRow>
             )}
@@ -157,11 +158,11 @@ export function OrdersTable({
       <DashboardRecordSheet
         open={isSheetOpen}
         mode={sheetMode}
-        title={sheetMode === "edit" ? "Edit Order" : "View Order"}
+        title={sheetMode === "edit" ? "Ubah Pesanan" : "Lihat Pesanan"}
         description={
           sheetMode === "edit"
-            ? "Update order information."
-            : "Order information detail."
+            ? "Perbarui informasi pesanan."
+            : "Detail informasi pesanan."
         }
         fields={orderFields}
         record={selectedRecord}

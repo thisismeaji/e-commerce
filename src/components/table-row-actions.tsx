@@ -20,9 +20,9 @@ type ActionItem = {
 };
 
 const defaultActions: ActionItem[] = [
-  { label: "Edit" },
-  { label: "View" },
-  { label: "Delete", destructive: true },
+  { label: "Ubah" },
+  { label: "Lihat" },
+  { label: "Hapus", destructive: true },
 ];
 
 export function TableRowActions({
@@ -46,7 +46,7 @@ export function TableRowActions({
           }
         >
           <EllipsisVerticalIcon />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">Buka menu</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">
           {regularActions.map((action) => (
