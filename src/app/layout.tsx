@@ -44,7 +44,7 @@ export default function RootLayout({
             <PublicFooter />
           </CartProvider>
         </NavigationProgressProvider>
-        <Toaster richColors />
+        <Toaster />
         <SpeedInsights />
       </body>
     </html>

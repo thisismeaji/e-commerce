@@ -1,12 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { CommandIcon, MenuIcon, SearchIcon, ShoppingCartIcon, UserIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import {
+  CommandIcon,
+  MenuIcon,
+  SearchIcon,
+  ShoppingCartIcon,
+  XIcon,
+  UserIcon,
+} from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
 import { useCart } from "@/components/cart-context";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetContent,
@@ -25,13 +33,50 @@ const navigationItems = [
 
 export function PublicNavigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const [isOpen, setIsOpen] = React.useState(false);
-  const { getCartCount, cartItems } = useCart();
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+  const [searchQuery, setSearchQuery] = React.useState("");
+  const searchInputRef = React.useRef<HTMLInputElement>(null);
+  const { getCartCount } = useCart();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
+
+  React.useEffect(() => {
+    if (!isSearchOpen) return;
+
+    searchInputRef.current?.focus();
+  }, [isSearchOpen]);
+
+  React.useEffect(() => {
+    if (!isSearchOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsSearchOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isSearchOpen]);
+
+  function submitSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const query = searchQuery.trim();
+    const nextUrl = query
+      ? `/produk?search=${encodeURIComponent(query)}#product-catalog`
+      : "/produk#product-catalog";
+
+    router.push(nextUrl);
+    setIsSearchOpen(false);
+    setIsOpen(false);
+  }
 
   const count = mounted ? getCartCount() : 0;
 
@@ -63,9 +108,9 @@ export function PublicNavigation() {
           <Button
             variant="ghost"
             size="icon"
-            nativeButton={false}
-            render={<ProgressLink href="/produk" />}
+            type="button"
             aria-label="Search"
+            onClick={() => setIsSearchOpen((current) => !current)}
           >
             <SearchIcon className="size-4" />
           </Button>
@@ -99,9 +144,9 @@ export function PublicNavigation() {
           <Button
             variant="ghost"
             size="icon"
-            nativeButton={false}
-            render={<ProgressLink href="/produk" />}
+            type="button"
             aria-label="Search"
+            onClick={() => setIsSearchOpen((current) => !current)}
           >
             <SearchIcon className="size-4" />
           </Button>
@@ -152,6 +197,42 @@ export function PublicNavigation() {
           </Sheet>
         </div>
       </div>
+      {isSearchOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/20 px-4 pt-24 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search products"
+          onClick={() => setIsSearchOpen(false)}
+        >
+          <form
+            className="flex w-full max-w-2xl items-center gap-2 rounded-lg border bg-background p-3 shadow-lg"
+            onSubmit={submitSearch}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <SearchIcon className="size-4 text-muted-foreground" />
+            <Input
+              ref={searchInputRef}
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search products..."
+              className="h-9"
+            />
+            <Button type="submit" size="sm">
+              Search
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Close search"
+              onClick={() => setIsSearchOpen(false)}
+            >
+              <XIcon className="size-4" />
+            </Button>
+          </form>
+        </div>
+      )}
     </header>
   );
 }

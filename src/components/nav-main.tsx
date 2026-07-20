@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { ProgressLink } from "@/components/navigation-progress"
 import { Button } from "@/components/ui/button"
 import {
@@ -11,6 +12,14 @@ import {
 } from "@/components/ui/sidebar"
 import { CirclePlusIcon, MailIcon } from "lucide-react"
 
+function isRouteActive(pathname: string, url: string) {
+  if (url === "/dashboard") {
+    return pathname === url
+  }
+
+  return pathname === url || pathname.startsWith(`${url}/`)
+}
+
 export function NavMain({
   items,
 }: {
@@ -20,6 +29,8 @@ export function NavMain({
     icon?: React.ReactNode
   }[]
 }) {
+  const pathname = usePathname()
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -49,6 +60,7 @@ export function NavMain({
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
                 tooltip={item.title}
+                isActive={isRouteActive(pathname, item.url)}
                 render={<ProgressLink href={item.url} />}
               >
                 {item.icon}

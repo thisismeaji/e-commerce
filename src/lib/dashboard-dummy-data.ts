@@ -45,7 +45,7 @@ export type BlogArticle = {
   updatedAt: string;
 };
 
-export const products: Product[] = [
+const productCatalogBase: Product[] = [
   {
     id: "PRD-1001",
     name: "Everyday Cotton T-Shirt",
@@ -90,6 +90,89 @@ export const products: Product[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=96&q=80",
   },
+];
+
+const generatedProductNames = [
+  "Classic Oxford Shirt",
+  "Relaxed Denim Jacket",
+  "Slim Chino Pants",
+  "Canvas Tote Bag",
+  "Stainless Steel Tumbler",
+  "Wireless Charging Pad",
+  "Desk Organizer Tray",
+  "Linen Throw Pillow",
+  "Performance Running Socks",
+  "Compact Travel Backpack",
+  "Matte Phone Case",
+  "Bamboo Cutting Board",
+  "Aromatherapy Candle",
+  "Foldable Laptop Stand",
+  "Soft Knit Beanie",
+  "Waterproof Rain Jacket",
+  "Minimalist Wall Clock",
+  "Insulated Lunch Box",
+  "Bluetooth Speaker Mini",
+  "Leather Key Holder",
+  "Cotton Bath Towel",
+  "Nonstick Frying Pan",
+  "Memory Foam Slippers",
+  "Adjustable Baseball Cap",
+];
+
+const generatedCategories = [
+  "Apparel",
+  "Accessories",
+  "Home",
+  "Footwear",
+  "Electronics",
+  "Kitchen",
+  "Lifestyle",
+  "Travel",
+];
+
+const generatedImageUrls = [
+  "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=96&q=80",
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=96&q=80",
+];
+
+const generatedStatuses: Product["status"][] = [
+  "Active",
+  "Active",
+  "Active",
+  "Draft",
+  "Out of Stock",
+];
+
+export const products: Product[] = [
+  ...productCatalogBase,
+  ...Array.from({ length: 96 }, (_, index) => {
+    const productNumber = index + 5;
+    const category = generatedCategories[index % generatedCategories.length];
+    const status = generatedStatuses[index % generatedStatuses.length];
+    const stock = status === "Out of Stock" ? 0 : 12 + ((index * 17) % 140);
+    const price = Number((14.99 + ((index * 7.35) % 185)).toFixed(2));
+    const createdDay = String(((productNumber - 1) % 28) + 1).padStart(2, "0");
+    const name =
+      generatedProductNames[index % generatedProductNames.length] +
+      ` ${Math.floor(index / generatedProductNames.length) + 1}`;
+
+    return {
+      id: `PRD-${1000 + productNumber}`,
+      name,
+      category,
+      price,
+      stock,
+      status,
+      createdDate: `2026-07-${createdDay}`,
+      imageUrl: generatedImageUrls[index % generatedImageUrls.length],
+    };
+  }),
 ];
 
 export const customers: Customer[] = [

@@ -1,8 +1,15 @@
 "use client";
 
 import * as React from "react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DashboardRecordSheet,
   type RecordField,
@@ -58,13 +65,25 @@ const productFields: RecordField<Product>[] = [
   { key: "createdDate", label: "Created Date", type: "date" },
 ];
 
+const ROWS_PER_PAGE = 10;
+
 export function ProductsTable({ products }: { products: Product[] }) {
   const [records, setRecords] = React.useState(products);
+  const [pageIndex, setPageIndex] = React.useState(0);
   const [selectedRecord, setSelectedRecord] = React.useState<Product | null>(
     null
   );
   const [sheetMode, setSheetMode] = React.useState<"view" | "edit">("view");
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+  const pageCount = Math.max(1, Math.ceil(records.length / ROWS_PER_PAGE));
+  const paginatedRecords = records.slice(
+    pageIndex * ROWS_PER_PAGE,
+    (pageIndex + 1) * ROWS_PER_PAGE
+  );
+
+  React.useEffect(() => {
+    setPageIndex((current) => Math.min(current, pageCount - 1));
+  }, [pageCount]);
 
   function openRecord(record: Product, mode: "view" | "edit") {
     setSelectedRecord(record);
@@ -95,8 +114,8 @@ export function ProductsTable({ products }: { products: Product[] }) {
         addLabel="Add Product"
         formType="product"
       />
-      <div className="overflow-hidden rounded-lg border">
-        <Table>
+      <div className="overflow-x-auto rounded-lg border">
+        <Table className="min-w-[960px]">
           <TableHeader className="bg-muted">
             <TableRow>
               {productTableHeaders.map((header) => (
@@ -106,7 +125,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
           </TableHeader>
           <TableBody>
             {records.length ? (
-              records.map((product) => (
+              paginatedRecords.map((product) => (
                 <TableRow key={product.id}>
                   <TableCell>{product.id}</TableCell>
                   <TableCell>
@@ -158,6 +177,56 @@ export function ProductsTable({ products }: { products: Product[] }) {
             )}
           </TableBody>
         </Table>
+      </div>
+      <div className="flex flex-col items-center gap-3 px-2 text-center sm:flex-row sm:justify-between sm:text-left">
+        <p className="text-sm text-muted-foreground">
+          Showing {pageIndex * ROWS_PER_PAGE + 1}-
+          {Math.min((pageIndex + 1) * ROWS_PER_PAGE, records.length)} of{" "}
+          {records.length} products
+        </p>
+        <div className="flex items-center justify-center gap-2">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setPageIndex(0)}
+            disabled={pageIndex === 0}
+          >
+            <span className="sr-only">Go to first page</span>
+            <ChevronsLeftIcon className="size-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setPageIndex((current) => Math.max(current - 1, 0))}
+            disabled={pageIndex === 0}
+          >
+            <span className="sr-only">Go to previous page</span>
+            <ChevronLeftIcon className="size-4" />
+          </Button>
+          <div className="px-2 text-sm font-medium">
+            Page {pageIndex + 1} of {pageCount}
+          </div>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() =>
+              setPageIndex((current) => Math.min(current + 1, pageCount - 1))
+            }
+            disabled={pageIndex >= pageCount - 1}
+          >
+            <span className="sr-only">Go to next page</span>
+            <ChevronRightIcon className="size-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setPageIndex(pageCount - 1)}
+            disabled={pageIndex >= pageCount - 1}
+          >
+            <span className="sr-only">Go to last page</span>
+            <ChevronsRightIcon className="size-4" />
+          </Button>
+        </div>
       </div>
       <DashboardRecordSheet
         open={isSheetOpen}

@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { ProgressLink } from "@/components/navigation-progress"
 import {
   SidebarGroup,
@@ -18,13 +19,18 @@ export function NavDocuments({
     icon: React.ReactNode
   }[]
 }) {
+  const pathname = usePathname()
+
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Pemasaran</SidebarGroupLabel>
+      <SidebarGroupLabel>Marketing</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.name}>
-            <SidebarMenuButton render={<ProgressLink href={item.url} />}>
+            <SidebarMenuButton
+              isActive={pathname === item.url || pathname.startsWith(`${item.url}/`)}
+              render={<ProgressLink href={item.url} />}
+            >
               {item.icon}
               <span>{item.name}</span>
             </SidebarMenuButton>
