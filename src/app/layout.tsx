@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { NavigationProgressProvider } from "@/components/navigation-progress";
 import { PublicNavigation } from "@/components/public-navigation";
 import { PublicFooter } from "@/components/public-footer";
+import { CartProvider } from "@/components/cart-context";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -36,9 +37,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <NavigationProgressProvider>
-          <PublicNavigation />
-          {children}
-          <PublicFooter />
+          <CartProvider>
+            <PublicNavigation />
+            {children}
+            <PublicFooter />
+          </CartProvider>
         </NavigationProgressProvider>
         <Toaster richColors />
       </body>

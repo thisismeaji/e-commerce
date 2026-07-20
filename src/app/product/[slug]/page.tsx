@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProductActions } from "./product-actions";
 import {
   Card,
   CardContent,
@@ -97,13 +98,7 @@ export default async function ProductCheckoutPage({
                   </div>
                 </div>
                 {isAvailable ? (
-                  <Button
-                    className="w-full"
-                    nativeButton={false}
-                    render={<ProgressLink href={`/checkout/${slug}`} />}
-                  >
-                    Lanjut ke Pembayaran
-                  </Button>
+                  <ProductActions product={product} slug={slug} />
                 ) : (
                   <Button className="w-full" disabled>
                     Tidak Tersedia

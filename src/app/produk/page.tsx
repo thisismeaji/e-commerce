@@ -1,3 +1,6 @@
+"use client";
+
+import { HeartIcon, ShoppingCartIcon } from "lucide-react";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,8 +16,24 @@ import {
   getProductSlug,
   products,
 } from "@/lib/dashboard-dummy-data";
+import { useCart } from "@/components/cart-context";
+import { toast } from "sonner";
 
 export default function ProdukPage() {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (product: typeof products[0]) => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      stock: product.stock,
+      imageUrl: product.imageUrl,
+    });
+    toast.success(`${product.name} berhasil ditambahkan ke keranjang!`);
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
@@ -53,14 +72,31 @@ export default function ProdukPage() {
                     Stok: {product.stock}
                   </p>
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="gap-2">
                   <Button
-                    className="w-full"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Tambah ke Favorit"
+                    onClick={() => toast.success(`${product.name} ditambahkan ke favorit!`)}
+                  >
+                    <HeartIcon className="size-4" />
+                  </Button>
+                  <Button
+                    className="flex-1"
                     disabled={!isAvailable}
                     nativeButton={false}
                     render={<ProgressLink href={productUrl} />}
                   >
                     {isAvailable ? "Lihat Produk" : "Tidak Tersedia"}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    disabled={!isAvailable}
+                    aria-label="Tambah ke Keranjang"
+                    onClick={() => handleAddToCart(product)}
+                  >
+                    <ShoppingCartIcon className="size-4" />
                   </Button>
                 </CardFooter>
               </Card>
