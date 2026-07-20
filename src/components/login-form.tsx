@@ -47,8 +47,9 @@ export function LoginForm({
 
     if (result?.ok) {
       toast.success("Login berhasil.")
+      // Tunggu session di-update di server sebelum redirect
+      await new Promise(resolve => setTimeout(resolve, 500))
       router.push("/dashboard")
-      router.refresh()
       return
     }
 
