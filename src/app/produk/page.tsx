@@ -1,0 +1,73 @@
+import { ProgressLink } from "@/components/navigation-progress";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  formatCurrency,
+  getProductSlug,
+  products,
+} from "@/lib/dashboard-dummy-data";
+
+export default function ProdukPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-semibold">Produk</h1>
+          <p className="text-muted-foreground">
+            Katalog produk dummy yang terhubung ke halaman pembayaran.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => {
+            const productUrl = `/product/${getProductSlug(product.name)}`;
+            const imageUrl = product.imageUrl.replace("w=96", "w=480");
+            const isAvailable =
+              product.status === "Active" && product.stock > 0;
+
+            return (
+              <Card key={product.id}>
+                <img
+                  src={imageUrl}
+                  alt={product.name}
+                  className="aspect-square w-full object-cover"
+                />
+                <CardHeader>
+                  <div className="flex flex-col gap-1">
+                    <CardTitle>{product.name}</CardTitle>
+                    <CardDescription>{product.category}</CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                  <div className="text-2xl font-semibold">
+                    {formatCurrency(product.price)}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Stok: {product.stock}
+                  </p>
+                </CardContent>
+                <CardFooter>
+                  <Button
+                    className="w-full"
+                    disabled={!isAvailable}
+                    nativeButton={false}
+                    render={<ProgressLink href={productUrl} />}
+                  >
+                    {isAvailable ? "Lihat Produk" : "Tidak Tersedia"}
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      </main>
+    </div>
+  );
+}
