@@ -43,25 +43,25 @@ type FormType = "product" | "order" | "user" | "customer" | "blog";
 
 export function getStatusLabel(status: string) {
   const labels: Record<string, string> = {
-    Active: "Aktif",
-    Draft: "Draf",
-    "Out of Stock": "Stok Habis",
-    Inactive: "Tidak Aktif",
-    Suspended: "Ditangguhkan",
+    Active: "Active",
+    Draft: "Draft",
+    "Out of Stock": "Out of Stock",
+    Inactive: "Inactive",
+    Suspended: "Suspended",
     Admin: "Admin",
-    Staff: "Staf",
-    Customer: "Pelanggan",
-    User: "Pengguna",
-    Paid: "Lunas",
-    Pending: "Menunggu",
-    Failed: "Gagal",
-    Refunded: "Dikembalikan",
-    Processing: "Diproses",
-    Delivered: "Dikirim",
-    Completed: "Selesai",
-    Cancelled: "Dibatalkan",
-    Published: "Diterbitkan",
-    Archived: "Diarsipkan",
+    Staff: "Staff",
+    Customer: "Customer",
+    User: "User",
+    Paid: "Paid",
+    Pending: "Pending",
+    Failed: "Failed",
+    Refunded: "Refunded",
+    Processing: "Processing",
+    Delivered: "Delivered",
+    Completed: "Completed",
+    Cancelled: "Cancelled",
+    Published: "Published",
+    Archived: "Archived",
   };
   return labels[status] ?? status;
 }
@@ -86,35 +86,35 @@ const formConfigs: Record<
   }
 > = {
   product: {
-    title: "Tambah Produk",
-    description: "Buat entri produk baru.",
+    title: "Add Product",
+    description: "Create a new product entry.",
     fields: [
       {
         name: "image",
-        label: "Gambar Produk",
-        description: "Unggah thumbnail produk",
+        label: "Product Image",
+        description: "Upload a product thumbnail",
         type: "file",
       },
       {
         name: "name",
-        label: "Nama Produk",
-        placeholder: "Nama produk",
+        label: "Product Name",
+        placeholder: "Product name",
       },
       {
         name: "category",
-        label: "Kategori",
-        placeholder: "Kategori produk",
+        label: "Category",
+        placeholder: "Product category",
       },
       {
         name: "price",
-        label: "Harga",
-        placeholder: "Harga produk",
+        label: "Price",
+        placeholder: "Product price",
         type: "number",
       },
       {
         name: "stock",
-        label: "Stok",
-        placeholder: "Jumlah stok tersedia",
+        label: "Stock",
+        placeholder: "Available stock quantity",
         type: "number",
       },
       {
@@ -125,48 +125,48 @@ const formConfigs: Record<
       },
       {
         name: "description",
-        label: "Deskripsi",
-        placeholder: "Deskripsi singkat produk",
+        label: "Description",
+        placeholder: "Short product description",
         type: "textarea",
       },
     ],
   },
   order: {
-    title: "Tambah Pesanan",
-    description: "Buat entri pesanan baru.",
+    title: "Add Order",
+    description: "Create a new order entry.",
     fields: [
-      { name: "customer", label: "Pelanggan", placeholder: "Nama pelanggan" },
-      { name: "product", label: "Produk", placeholder: "Nama produk" },
-      { name: "date", label: "Tanggal", type: "date" },
+      { name: "customer", label: "Customer", placeholder: "Customer name" },
+      { name: "product", label: "Product", placeholder: "Product name" },
+      { name: "date", label: "Date", type: "date" },
       {
         name: "paymentStatus",
-        label: "Status Pembayaran",
+        label: "Payment Status",
         type: "select",
         options: ["Paid", "Pending", "Failed", "Refunded"],
       },
       {
         name: "orderStatus",
-        label: "Status Pesanan",
+        label: "Order Status",
         type: "select",
         options: ["Processing", "Delivered", "Completed", "Cancelled"],
       },
       {
         name: "totalAmount",
-        label: "Total Harga",
-        placeholder: "Total harga",
+        label: "Total Amount",
+        placeholder: "Total amount",
         type: "number",
       },
     ],
   },
   user: {
-    title: "Tambah Pengguna",
-    description: "Buat entri pengguna baru.",
+    title: "Add User",
+    description: "Create a new user entry.",
     fields: [
-      { name: "name", label: "Nama Pengguna", placeholder: "Nama pengguna" },
+      { name: "name", label: "User Name", placeholder: "User name" },
       { name: "email", label: "Email", placeholder: "user@example.com", type: "email" },
       {
         name: "role",
-        label: "Peran",
+        label: "Role",
         type: "select",
         options: ["Admin", "Staff", "Customer"],
       },
@@ -176,33 +176,33 @@ const formConfigs: Record<
         type: "select",
         options: ["Active", "Inactive", "Suspended"],
       },
-      { name: "joinedDate", label: "Tanggal Bergabung", type: "date" },
-      { name: "lastActivity", label: "Aktivitas Terakhir", type: "date" },
+      { name: "joinedDate", label: "Joined Date", type: "date" },
+      { name: "lastActivity", label: "Last Activity", type: "date" },
     ],
   },
   customer: {
-    title: "Tambah Pelanggan",
-    description: "Buat entri pelanggan baru.",
+    title: "Add Customer",
+    description: "Create a new customer entry.",
     fields: [
-      { name: "name", label: "Nama Pelanggan", placeholder: "Nama pelanggan" },
+      { name: "name", label: "Customer Name", placeholder: "Customer name" },
       {
         name: "email",
         label: "Email",
         placeholder: "customer@example.com",
         type: "email",
       },
-      { name: "phone", label: "Telepon", placeholder: "Nomor telepon", type: "tel" },
-      { name: "address", label: "Alamat", placeholder: "Alamat pelanggan" },
+      { name: "phone", label: "Phone", placeholder: "Phone number", type: "tel" },
+      { name: "address", label: "Address", placeholder: "Customer address" },
       {
         name: "totalOrders",
-        label: "Total Pesanan",
-        placeholder: "Total pesanan",
+        label: "Total Orders",
+        placeholder: "Total orders",
         type: "number",
       },
       {
         name: "totalSpent",
-        label: "Total Belanja",
-        placeholder: "Total belanja",
+        label: "Total Spent",
+        placeholder: "Total spent",
         type: "number",
       },
       {
@@ -211,30 +211,30 @@ const formConfigs: Record<
         type: "select",
         options: ["Active", "Inactive"],
       },
-      { name: "joinedDate", label: "Tanggal Bergabung", type: "date" },
+      { name: "joinedDate", label: "Joined Date", type: "date" },
     ],
   },
   blog: {
-    title: "Tambah Artikel",
-    description: "Buat artikel blog baru.",
+    title: "Add Article",
+    description: "Create a new blog article.",
     fields: [
       { name: "thumbnail", label: "Thumbnail", placeholder: "URL Thumbnail" },
       {
         name: "title",
-        label: "Judul Artikel",
-        placeholder: "Judul artikel",
+        label: "Article Title",
+        placeholder: "Article title",
       },
-      { name: "category", label: "Kategori", placeholder: "Kategori" },
-      { name: "author", label: "Penulis", placeholder: "Penulis" },
-      { name: "views", label: "Tayangan", placeholder: "Tayangan", type: "number" },
+      { name: "category", label: "Category", placeholder: "Category" },
+      { name: "author", label: "Author", placeholder: "Author" },
+      { name: "views", label: "Views", placeholder: "Views", type: "number" },
       {
         name: "status",
         label: "Status",
         type: "select",
         options: ["Published", "Draft", "Archived"],
       },
-      { name: "createdAt", label: "Tanggal Dibuat", type: "date" },
-      { name: "updatedAt", label: "Tanggal Diperbarui", type: "date" },
+      { name: "createdAt", label: "Created Date", type: "date" },
+      { name: "updatedAt", label: "Updated Date", type: "date" },
     ],
   },
 };
@@ -302,13 +302,13 @@ export function TableToolbar({
     setIsPending(false);
 
     if (!response.ok) {
-      toast.error(result?.message ?? "Gagal menyimpan data.");
+      toast.error(result?.message ?? "Failed to save data.");
       return;
     }
 
     event.currentTarget.reset();
     setIsOpen(false);
-    toast.success(result?.message ?? "Data berhasil disimpan.");
+    toast.success(result?.message ?? "Data saved successfully.");
   }
 
   return (
@@ -316,7 +316,7 @@ export function TableToolbar({
       <div className="flex flex-col gap-2 md:flex-row md:items-center">
         <Input
           type="search"
-          placeholder="Cari..."
+          placeholder="Search..."
           className="w-full md:w-64"
         />
         <Tabs defaultValue="tab-1" className="w-full md:w-auto">
@@ -341,7 +341,7 @@ export function TableToolbar({
             }
           >
             <Columns3Icon data-icon="inline-start" />
-            Kolom
+            Columns
             <ChevronDownIcon data-icon="inline-end" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
@@ -398,10 +398,10 @@ export function TableToolbar({
                 </FieldGroup>
                 <SheetFooter>
                   <Button type="submit" disabled={isPending}>
-                    {isPending ? "Menyimpan..." : "Simpan"}
+                    {isPending ? "Saving..." : "Save"}
                   </Button>
                   <SheetClose render={<Button type="button" variant="outline" />}>
-                    Batal
+                    Cancel
                   </SheetClose>
                 </SheetFooter>
               </form>

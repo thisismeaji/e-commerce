@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "E-Commerce",
-  description: "Aplikasi E-Commerce modern dengan Next.js dan shadcn/ui",
+  description: "A modern e-commerce app built with Next.js and shadcn/ui",
 };
 
 export default function RootLayout({

@@ -26,36 +26,36 @@ import { toast } from "sonner";
 import { getStatusLabel } from "@/components/table-toolbar";
 
 const productTableHeaders = [
-  "ID Produk",
-  "Nama Produk",
-  "Kategori",
-  "Harga",
-  "Stok",
+  "Product ID",
+  "Product Name",
+  "Category",
+  "Price",
+  "Stock",
   "Status",
-  "Tanggal Dibuat",
-  "Aksi",
+  "Created Date",
+  "Actions",
 ];
 
 const productActions = [
-  { label: "Ubah" },
-  { label: "Lihat" },
-  { label: "Hapus", destructive: true },
+  { label: "Edit" },
+  { label: "View" },
+  { label: "Delete", destructive: true },
 ];
 
 const productFields: RecordField<Product>[] = [
-  { key: "id", label: "ID Produk" },
-  { key: "imageUrl", label: "URL Gambar Produk" },
-  { key: "name", label: "Nama Produk" },
-  { key: "category", label: "Kategori" },
-  { key: "price", label: "Harga", type: "number" },
-  { key: "stock", label: "Stok", type: "number" },
+  { key: "id", label: "Product ID" },
+  { key: "imageUrl", label: "Product Image URL" },
+  { key: "name", label: "Product Name" },
+  { key: "category", label: "Category" },
+  { key: "price", label: "Price", type: "number" },
+  { key: "stock", label: "Stock", type: "number" },
   {
     key: "status",
     label: "Status",
     type: "select",
     options: ["Active", "Draft", "Out of Stock"],
   },
-  { key: "createdDate", label: "Tanggal Dibuat", type: "date" },
+  { key: "createdDate", label: "Created Date", type: "date" },
 ];
 
 export function ProductsTable({ products }: { products: Product[] }) {
@@ -78,21 +78,21 @@ export function ProductsTable({ products }: { products: Product[] }) {
         record.id === nextRecord.id ? nextRecord : record
       )
     );
-    toast.success("Produk diperbarui.");
+    toast.success("Product updated.");
   }
 
   function deleteRecord(record: Product) {
     setRecords((current) =>
       current.filter((currentRecord) => currentRecord.id !== record.id)
     );
-    toast.success("Produk dihapus.");
+    toast.success("Product deleted.");
   }
 
   return (
     <div className="flex flex-col gap-4">
       <TableToolbar
         columns={productTableHeaders}
-        addLabel="Tambah Produk"
+        addLabel="Add Product"
         formType="product"
       />
       <div className="overflow-hidden rounded-lg border">
@@ -152,7 +152,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                   colSpan={productTableHeaders.length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  Tidak ada produk.
+                  No products found.
                 </TableCell>
               </TableRow>
             )}
@@ -162,11 +162,11 @@ export function ProductsTable({ products }: { products: Product[] }) {
       <DashboardRecordSheet
         open={isSheetOpen}
         mode={sheetMode}
-        title={sheetMode === "edit" ? "Ubah Produk" : "Lihat Produk"}
+        title={sheetMode === "edit" ? "Edit Product" : "View Product"}
         description={
           sheetMode === "edit"
-            ? "Perbarui informasi produk."
-            : "Detail informasi produk."
+            ? "Update product information."
+            : "Product information details."
         }
         fields={productFields}
         record={selectedRecord}

@@ -204,19 +204,19 @@ export function BlogPostForm() {
         <CardContent>
           <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="title">Judul Artikel</FieldLabel>
+              <FieldLabel htmlFor="title">Article Title</FieldLabel>
               <Input
                 id="title"
                 value={values.title}
                 onChange={(event) => updateValue("title", event.target.value)}
-                placeholder="Judul artikel"
+                placeholder="Article title"
                 required
                 disabled={isLoading}
               />
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="content">Isi Artikel</FieldLabel>
+              <FieldLabel htmlFor="content">Isi Article</FieldLabel>
               <textarea
                 id="content"
                 value={values.content}
@@ -258,14 +258,14 @@ export function BlogPostForm() {
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="category">Kategori</FieldLabel>
+                <FieldLabel htmlFor="category">Category</FieldLabel>
                 <Input
                   id="category"
                   value={values.category}
                   onChange={(event) =>
                     updateValue("category", event.target.value)
                   }
-                  placeholder="Kategori"
+                  placeholder="Category"
                   required
                   disabled={isLoading}
                 />

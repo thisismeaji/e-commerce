@@ -18,31 +18,31 @@ const contactItems = [
     icon: MailIcon,
   },
   {
-    title: "Telepon",
+    title: "Phone",
     description: "+62 812-4400-1001",
     icon: PhoneIcon,
   },
   {
-    title: "Alamat",
+    title: "Address",
     description: "Jakarta, Indonesia",
     icon: MapPinIcon,
   },
   {
-    title: "Jam Operasional",
-    description: "Senin - Jumat, 09.00 - 17.00 WIB",
+    title: "Business Hours",
+    description: "Monday - Friday, 09:00 - 17:00 WIB",
     icon: ClockIcon,
   },
 ];
 
-export default function KontakPage() {
+export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex max-w-3xl flex-col gap-3">
-          <h1 className="text-3xl font-semibold">Kontak</h1>
+          <h1 className="text-3xl font-semibold">Contact</h1>
           <p className="text-muted-foreground">
-            Hubungi kami untuk konsultasi produk, pertanyaan pesanan, atau
-            kebutuhan kerja sama toko online.
+            Contact us for product consultations, order questions, or online
+            store partnership needs.
           </p>
         </div>
 
@@ -69,17 +69,16 @@ export default function KontakPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Konsultasi Gratis</CardTitle>
+              <CardTitle>Free Consultation</CardTitle>
               <CardDescription>
-                Isi data singkat di bawah ini, lalu tim kami akan menghubungi
-                Anda.
+                Fill in the brief form below and our team will contact you.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form className="grid gap-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="name">Nama Lengkap</Label>
-                  <Input id="name" name="name" placeholder="Nama Anda" />
+                  <Label htmlFor="name">Full Name</Label>
+                  <Input id="name" name="name" placeholder="Your name" />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -89,11 +88,11 @@ export default function KontakPage() {
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="nama@email.com"
+                      placeholder="name@example.com"
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="phone">Nomor Telepon</Label>
+                    <Label htmlFor="phone">Phone Number</Label>
                     <Input
                       id="phone"
                       name="phone"
@@ -103,26 +102,26 @@ export default function KontakPage() {
                 </div>
 
                 <div className="grid gap-2">
-                  <Label htmlFor="subject">Subjek</Label>
+                  <Label htmlFor="subject">Subject</Label>
                   <Input
                     id="subject"
                     name="subject"
-                    placeholder="Contoh: Konsultasi produk"
+                    placeholder="Example: Product consultation"
                   />
                 </div>
 
                 <div className="grid gap-2">
-                  <Label htmlFor="message">Pesan</Label>
+                  <Label htmlFor="message">Message</Label>
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="Tuliskan kebutuhan Anda"
+                    placeholder="Tell us what you need"
                     className="min-h-28 w-full rounded-md border border-input bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
                   />
                 </div>
 
                 <Button type="button" className="w-full sm:w-fit">
-                  Kirim Pesan
+                  Send Message
                 </Button>
               </form>
             </CardContent>

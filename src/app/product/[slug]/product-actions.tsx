@@ -26,7 +26,7 @@ export function ProductActions({
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    toast.success(`${product.name} berhasil ditambahkan ke keranjang!`);
+    toast.success(`${product.name} has been added to your cart!`);
   };
 
   const handleCheckout = () => {
@@ -44,14 +44,14 @@ export function ProductActions({
   return (
     <div className="flex flex-col gap-2">
       <Button className="w-full" onClick={handleAddToCart}>
-        Tambah ke Keranjang
+        Add to Cart
       </Button>
       <Button
         variant="outline"
         className="w-full"
         onClick={handleCheckout}
       >
-        Lanjut ke Pembayaran
+        Proceed to Checkout
       </Button>
     </div>
   );

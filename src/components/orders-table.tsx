@@ -25,34 +25,34 @@ import { toast } from "sonner";
 import { getStatusLabel } from "@/components/table-toolbar";
 
 const orderTableHeaders = [
-  "ID Pesanan",
-  "Pelanggan",
-  "Produk",
-  "Tanggal",
-  "Status Pembayaran",
-  "Status Pesanan",
-  "Total Harga",
-  "Aksi",
+  "Order ID",
+  "Customer",
+  "Product",
+  "Date",
+  "Payment Status",
+  "Order Status",
+  "Total Amount",
+  "Actions",
 ];
 
 const orderFields: RecordField<EnrichedOrder>[] = [
-  { key: "id", label: "ID Pesanan" },
-  { key: "customerName", label: "Pelanggan" },
-  { key: "productName", label: "Produk" },
-  { key: "date", label: "Tanggal", type: "date" },
+  { key: "id", label: "Order ID" },
+  { key: "customerName", label: "Customer" },
+  { key: "productName", label: "Product" },
+  { key: "date", label: "Date", type: "date" },
   {
     key: "paymentStatus",
-    label: "Status Pembayaran",
+    label: "Payment Status",
     type: "select",
     options: ["Paid", "Pending", "Failed", "Refunded"],
   },
   {
     key: "orderStatus",
-    label: "Status Pesanan",
+    label: "Order Status",
     type: "select",
     options: ["Processing", "Delivered", "Completed", "Cancelled"],
   },
-  { key: "totalAmount", label: "Total Harga", type: "number" },
+  { key: "totalAmount", label: "Total Amount", type: "number" },
 ];
 
 export function OrdersTable({
@@ -78,21 +78,21 @@ export function OrdersTable({
         record.id === nextRecord.id ? nextRecord : record
       )
     );
-    toast.success("Pesanan diperbarui.");
+    toast.success("Order updated.");
   }
 
   function deleteRecord(record: EnrichedOrder) {
     setRecords((current) =>
       current.filter((currentRecord) => currentRecord.id !== record.id)
     );
-    toast.success("Pesanan dihapus.");
+    toast.success("Order deleted.");
   }
 
   return (
     <div className="flex flex-col gap-4">
       <TableToolbar
         columns={orderTableHeaders}
-        addLabel="Tambah Pesanan"
+        addLabel="Add Order"
         formType="order"
       />
       <div className="overflow-hidden rounded-lg border">
@@ -125,15 +125,15 @@ export function OrdersTable({
                     <TableRowActions
                       actions={[
                         {
-                          label: "Ubah",
+                          label: "Edit",
                           onSelect: () => openRecord(order, "edit"),
                         },
                         {
-                          label: "Lihat",
+                          label: "View",
                           onSelect: () => openRecord(order, "view"),
                         },
                         {
-                          label: "Hapus",
+                          label: "Delete",
                           destructive: true,
                           onSelect: () => deleteRecord(order),
                         },
@@ -148,7 +148,7 @@ export function OrdersTable({
                   colSpan={orderTableHeaders.length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  Tidak ada pesanan.
+                  No orders found.
                 </TableCell>
               </TableRow>
             )}
@@ -158,11 +158,11 @@ export function OrdersTable({
       <DashboardRecordSheet
         open={isSheetOpen}
         mode={sheetMode}
-        title={sheetMode === "edit" ? "Ubah Pesanan" : "Lihat Pesanan"}
+        title={sheetMode === "edit" ? "Edit Order" : "View Order"}
         description={
           sheetMode === "edit"
-            ? "Perbarui informasi pesanan."
-            : "Detail informasi pesanan."
+            ? "Update order information."
+            : "Order information details."
         }
         fields={orderFields}
         record={selectedRecord}

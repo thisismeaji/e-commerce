@@ -172,7 +172,7 @@ export const blogArticles: BlogArticle[] = [
     no: 1,
     thumbnail:
       "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=96&q=80",
-    title: "Cara Memilih Produk yang Tepat",
+    title: "How to Choose the Right Product",
     category: "Guide",
     author: "Admin",
     views: 1240,
@@ -184,7 +184,7 @@ export const blogArticles: BlogArticle[] = [
     no: 2,
     thumbnail:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=96&q=80",
-    title: "Tren Belanja Online Tahun Ini",
+    title: "Online Shopping Trends This Year",
     category: "Marketing",
     author: "Admin",
     views: 860,
@@ -196,7 +196,7 @@ export const blogArticles: BlogArticle[] = [
     no: 3,
     thumbnail:
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=96&q=80",
-    title: "Strategi Promo untuk Toko Online",
+    title: "Promotion Strategies for Online Stores",
     category: "Promotion",
     author: "Editor",
     views: 2315,

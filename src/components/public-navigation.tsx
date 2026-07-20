@@ -16,10 +16,10 @@ import {
 } from "@/components/ui/sheet";
 
 const navigationItems = [
-  { label: "Beranda", href: "/" },
-  { label: "Tentang", href: "/tentang" },
-  { label: "Produk", href: "/produk" },
-  { label: "Kontak", href: "/kontak" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/tentang" },
+  { label: "Products", href: "/produk" },
+  { label: "Contact", href: "/kontak" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -65,7 +65,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/produk" />}
-            aria-label="Cari"
+            aria-label="Search"
           >
             <SearchIcon className="size-4" />
           </Button>
@@ -74,7 +74,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/login" />}
-            aria-label="Akun"
+            aria-label="Account"
           >
             <UserIcon className="size-4" />
           </Button>
@@ -83,7 +83,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/cart" />}
-            aria-label="Keranjang"
+            aria-label="Cart"
             className="relative"
           >
             <ShoppingCartIcon className="size-4" />
@@ -101,7 +101,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/produk" />}
-            aria-label="Cari"
+            aria-label="Search"
           >
             <SearchIcon className="size-4" />
           </Button>
@@ -110,7 +110,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/cart" />}
-            aria-label="Keranjang"
+            aria-label="Cart"
             className="relative"
           >
             <ShoppingCartIcon className="size-4" />

@@ -30,7 +30,7 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/toggle-group"
 
-export const description = "Grafik area interaktif"
+export const description = "Interactive area chart"
 
 const chartData = [
   { date: "2024-04-01", desktop: 222, mobile: 150 },
@@ -128,7 +128,7 @@ const chartData = [
 
 const chartConfig = {
   visitors: {
-    label: "Pengunjung",
+    label: "Visitors",
   },
   desktop: {
     label: "Desktop",
@@ -161,13 +161,13 @@ export function ChartAreaInteractive() {
   return (
     <Card className="@container/card">
       <CardHeader>
-        <CardTitle>Total Pengunjung</CardTitle>
+        <CardTitle>Total Visitors</CardTitle>
         <CardDescription>
           <span className="hidden @[540px]/card:block">
-            Total untuk periode yang dipilih
+            Total for the selected period
           </span>
           <span className="@[540px]/card:hidden">
-            {isMobile ? "Tampilan Mobile" : "Periode yang dipilih"}
+            {isMobile ? "Mobile View" : "Selected period"}
           </span>
         </CardDescription>
         <CardAction>
@@ -180,9 +180,9 @@ export function ChartAreaInteractive() {
             variant="outline"
             className="hidden *:data-[slot=toggle-group-item]:px-4! @[767px]/card:flex"
           >
-            <ToggleGroupItem value="90d">3 bulan terakhir</ToggleGroupItem>
-            <ToggleGroupItem value="30d">30 hari terakhir</ToggleGroupItem>
-            <ToggleGroupItem value="7d">7 hari terakhir</ToggleGroupItem>
+            <ToggleGroupItem value="90d">Last 3 months</ToggleGroupItem>
+            <ToggleGroupItem value="30d">Last 30 days</ToggleGroupItem>
+            <ToggleGroupItem value="7d">Last 7 days</ToggleGroupItem>
           </ToggleGroup>
           <Select
             value={timeRange}
@@ -195,19 +195,19 @@ export function ChartAreaInteractive() {
             <SelectTrigger
               className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
               size="sm"
-              aria-label="Pilih nilai"
+              aria-label="Select value"
             >
-              <SelectValue placeholder="3 bulan terakhir" />
+              <SelectValue placeholder="Last 3 months" />
             </SelectTrigger>
             <SelectContent className="rounded-xl">
               <SelectItem value="90d" className="rounded-lg">
-                3 bulan terakhir
+                Last 3 months
               </SelectItem>
               <SelectItem value="30d" className="rounded-lg">
-                30 hari terakhir
+                Last 30 days
               </SelectItem>
               <SelectItem value="7d" className="rounded-lg">
-                7 hari terakhir
+                Last 7 days
               </SelectItem>
             </SelectContent>
           </Select>
@@ -254,7 +254,7 @@ export function ChartAreaInteractive() {
               minTickGap={32}
               tickFormatter={(value) => {
                 const date = new Date(value)
-                return date.toLocaleDateString("id-ID", {
+                return date.toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
                 })
@@ -265,7 +265,7 @@ export function ChartAreaInteractive() {
               content={
                 <ChartTooltipContent
                   labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("id-ID", {
+                    return new Date(value).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
                     })

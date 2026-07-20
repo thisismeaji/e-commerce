@@ -159,7 +159,7 @@ export function DashboardRecordSheet<TRecord extends object>({
                 Tutup
               </Button>
             ) : (
-              <Button type="submit">Simpan Perubahan</Button>
+              <Button type="submit">Save Perubahan</Button>
             )}
           </SheetFooter>
         </form>

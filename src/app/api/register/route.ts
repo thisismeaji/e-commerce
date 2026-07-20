@@ -5,17 +5,17 @@ import { getMongoDb } from "@/lib/mongodb";
 
 const registerSchema = z
   .object({
-    name: z.string().trim().min(2, "Nama minimal 2 karakter."),
-    email: z.email("Email tidak valid.").trim().toLowerCase(),
+    name: z.string().trim().min(2, "Name must be at least 2 characters."),
+    email: z.email("Email is invalid.").trim().toLowerCase(),
     password: z
       .string()
-      .min(8, "Password minimal 8 karakter.")
-      .regex(/[A-Za-z]/, "Password harus memiliki huruf.")
-      .regex(/[0-9]/, "Password harus memiliki angka."),
+      .min(8, "Password must be at least 8 characters.")
+      .regex(/[A-Za-z]/, "Password must include a letter.")
+      .regex(/[0-9]/, "Password must include a number."),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Konfirmasi password tidak sama.",
+    message: "Passwords do not match.",
     path: ["confirmPassword"],
   });
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       {
-        message: parsed.error.issues[0]?.message ?? "Data register tidak valid.",
+        message: parsed.error.issues[0]?.message ?? "Registration data is invalid.",
       },
       { status: 400 }
     );
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
 
   if (existingUser) {
     return NextResponse.json(
-      { message: "Email sudah terdaftar." },
+      { message: "Email is already registered." },
       { status: 409 }
     );
   }
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json(
-    { message: "Akun berhasil dibuat." },
+    { message: "Account created successfully." },
     { status: 201 }
   );
 }

@@ -16,7 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, PackageIcon, ChartBarIcon, ShoppingCartIcon, UsersIcon, UserRoundIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, CommandIcon } from "lucide-react"
+import { LayoutDashboardIcon, PackageIcon, ChartBarIcon, ShoppingCartIcon, UserIcon, UserRoundIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, CommandIcon } from "lucide-react"
 
 const data = {
   user: {
@@ -34,7 +34,7 @@ const data = {
       ),
     },
     {
-      title: "Produk",
+      title: "Products",
       url: "/dashboard/products",
       icon: (
         <PackageIcon
@@ -42,7 +42,7 @@ const data = {
       ),
     },
     {
-      title: "Analitik",
+      title: "Analytics",
       url: "/dashboard/analytics",
       icon: (
         <ChartBarIcon
@@ -50,7 +50,7 @@ const data = {
       ),
     },
     {
-      title: "Pesanan",
+      title: "Orders",
       url: "/dashboard/orders",
       icon: (
         <ShoppingCartIcon
@@ -58,17 +58,17 @@ const data = {
       ),
     },
     {
-      title: "Pengguna",
+      title: "User",
       url: "/dashboard/users",
       icon: (
-        <UsersIcon
+        <UserIcon
         />
       ),
     },
   ],
   navClouds: [
     {
-      title: "Pengambilan",
+      title: "Capture",
       icon: (
         <CameraIcon
         />
@@ -77,11 +77,11 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Proposal Aktif",
+          title: "Active Proposals",
           url: "#",
         },
         {
-          title: "Diarsipkan",
+          title: "Archived",
           url: "#",
         },
       ],
@@ -95,17 +95,17 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Proposal Aktif",
+          title: "Active Proposals",
           url: "#",
         },
         {
-          title: "Diarsipkan",
+          title: "Archived",
           url: "#",
         },
       ],
     },
     {
-      title: "Perintah",
+      title: "Commands",
       icon: (
         <FileTextIcon
         />
@@ -113,11 +113,11 @@ const data = {
       url: "#",
       items: [
         {
-          title: "Proposal Aktif",
+          title: "Active Proposals",
           url: "#",
         },
         {
-          title: "Diarsipkan",
+          title: "Archived",
           url: "#",
         },
       ],
@@ -125,7 +125,7 @@ const data = {
   ],
   navSecondary: [
     {
-      title: "Pengaturan",
+      title: "Settings",
       url: "/dashboard/settings",
       icon: (
         <Settings2Icon
@@ -133,7 +133,7 @@ const data = {
       ),
     },
     {
-      title: "Bantuan",
+      title: "Help",
       url: "#",
       icon: (
         <CircleHelpIcon
@@ -141,7 +141,7 @@ const data = {
       ),
     },
     {
-      title: "Cari",
+      title: "Search",
       url: "#",
       icon: (
         <SearchIcon
@@ -159,7 +159,7 @@ const data = {
       ),
     },
     {
-      name: "Pelanggan",
+      name: "Customer",
       url: "/dashboard/customers",
       icon: (
         <UserRoundIcon

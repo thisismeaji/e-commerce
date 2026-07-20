@@ -20,9 +20,9 @@ type ActionItem = {
 };
 
 const defaultActions: ActionItem[] = [
-  { label: "Ubah" },
-  { label: "Lihat" },
-  { label: "Hapus", destructive: true },
+  { label: "Edit" },
+  { label: "View" },
+  { label: "Delete", destructive: true },
 ];
 
 export function TableRowActions({

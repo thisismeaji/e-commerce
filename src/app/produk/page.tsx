@@ -19,7 +19,7 @@ import {
 import { useCart } from "@/components/cart-context";
 import { toast } from "sonner";
 
-export default function ProdukPage() {
+export default function ProductsPage() {
   const { addToCart } = useCart();
 
   const handleAddToCart = (product: typeof products[0]) => {
@@ -31,16 +31,16 @@ export default function ProdukPage() {
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    toast.success(`${product.name} berhasil ditambahkan ke keranjang!`);
+    toast.success(`${product.name} has been added to your cart!`);
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">Produk</h1>
+          <h1 className="text-3xl font-semibold">Products</h1>
           <p className="text-muted-foreground">
-            Katalog produk dummy yang terhubung ke halaman pembayaran.
+            A dummy product catalog connected to the checkout flow.
           </p>
         </div>
 
@@ -69,15 +69,15 @@ export default function ProdukPage() {
                     {formatCurrency(product.price)}
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Stok: {product.stock}
+                    Stock: {product.stock}
                   </p>
                 </CardContent>
                 <CardFooter className="gap-2">
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label="Tambah ke Favorit"
-                    onClick={() => toast.success(`${product.name} ditambahkan ke favorit!`)}
+                    aria-label="Add to Favorites"
+                    onClick={() => toast.success(`${product.name} added to favorites!`)}
                   >
                     <HeartIcon className="size-4" />
                   </Button>
@@ -87,13 +87,13 @@ export default function ProdukPage() {
                     nativeButton={false}
                     render={<ProgressLink href={productUrl} />}
                   >
-                    {isAvailable ? "Lihat Produk" : "Tidak Tersedia"}
+                    {isAvailable ? "View Product" : "Unavailable"}
                   </Button>
                   <Button
                     variant="outline"
                     size="icon"
                     disabled={!isAvailable}
-                    aria-label="Tambah ke Keranjang"
+                    aria-label="Add to Cart"
                     onClick={() => handleAddToCart(product)}
                   >
                     <ShoppingCartIcon className="size-4" />

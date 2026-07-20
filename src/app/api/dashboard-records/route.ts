@@ -76,7 +76,7 @@ const schemas = {
 const collectionNames = {
   product: "products",
   order: "orders",
-  user: "dashboardUsers",
+  user: "dashboardUser",
   customer: "customers",
   blog: "blogs",
 } as const;

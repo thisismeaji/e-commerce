@@ -1,10 +1,10 @@
-import { CustomersTable } from "@/components/customers-table";
+import { CustomerTable } from "@/components/customers-table";
 import { customers } from "@/lib/dashboard-dummy-data";
 
-export default function CustomersPage() {
+export default function CustomerPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 lg:p-6">
-      <CustomersTable customers={customers} />
+      <CustomerTable customers={customers} />
     </div>
   );
 }

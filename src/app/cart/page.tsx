@@ -58,14 +58,14 @@ export default function CartPage() {
           </div>
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-semibold tracking-tight">
-              Keranjang Belanja Kosong
+              Your Cart Is Empty
             </h1>
             <p className="text-muted-foreground">
-              Anda belum menambahkan produk apa pun ke keranjang belanja Anda.
+              You have not added any products to your cart yet.
             </p>
           </div>
           <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
-            Mulai Belanja
+            Start Shopping
           </Button>
         </div>
       </main>
@@ -76,9 +76,9 @@ export default function CartPage() {
     <main className="flex min-h-screen flex-col bg-background">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">Keranjang Belanja</h1>
+          <h1 className="text-3xl font-semibold">Shopping Cart</h1>
           <p className="text-muted-foreground">
-            Kelola produk yang telah Anda pilih sebelum melanjutkan ke pembayaran.
+            Manage the products you selected before continuing to checkout.
           </p>
         </div>
 
@@ -106,7 +106,7 @@ export default function CartPage() {
                           {item.name}
                         </ProgressLink>
                         <span className="text-xs text-muted-foreground">
-                          Kategori: {item.category}
+                          Category: {item.category}
                         </span>
                         <span className="text-base font-semibold mt-1">
                           {formatCurrency(item.price)}
@@ -124,7 +124,7 @@ export default function CartPage() {
                             disabled={item.quantity <= 1}
                           >
                             <MinusIcon className="size-3" />
-                            <span className="sr-only">Kurangi</span>
+                            <span className="sr-only">Decrease</span>
                           </Button>
                           <span className="w-8 text-center text-sm font-medium">
                             {item.quantity}
@@ -137,7 +137,7 @@ export default function CartPage() {
                             disabled={item.quantity >= item.stock}
                           >
                             <PlusIcon className="size-3" />
-                            <span className="sr-only">Tambah</span>
+                            <span className="sr-only">Increase</span>
                           </Button>
                         </div>
 
@@ -148,11 +148,11 @@ export default function CartPage() {
                           className="size-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => {
                             removeFromCart(item.id);
-                            toast.success(`${item.name} dihapus dari keranjang.`);
+                            toast.success(`${item.name} removed from cart.`);
                           }}
                         >
                           <Trash2Icon className="size-4" />
-                          <span className="sr-only">Hapus</span>
+                          <span className="sr-only">Delete</span>
                         </Button>
                       </div>
                     </div>
@@ -166,8 +166,8 @@ export default function CartPage() {
           <div>
             <Card className="sticky top-20">
               <CardHeader>
-                <CardTitle>Ringkasan Belanja</CardTitle>
-                <CardDescription>Rincian harga belanjaan Anda.</CardDescription>
+                <CardTitle>Shopping Summary</CardTitle>
+                <CardDescription>A breakdown of your shopping costs.</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3 text-sm">
@@ -176,11 +176,11 @@ export default function CartPage() {
                     <span>{formatCurrency(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Pengiriman</span>
+                    <span className="text-muted-foreground">Shipping</span>
                     <span>{formatCurrency(shipping)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Pajak (11%)</span>
+                    <span className="text-muted-foreground">Tax (11%)</span>
                     <span>{formatCurrency(tax)}</span>
                   </div>
                   <Separator />
@@ -195,7 +195,7 @@ export default function CartPage() {
                   nativeButton={false}
                   render={<ProgressLink href="/checkout" />}
                 >
-                  Lanjut ke Pembayaran
+                  Proceed to Checkout
                 </Button>
               </CardContent>
             </Card>

@@ -53,7 +53,7 @@ const customerFields: RecordField<Customer>[] = [
   { key: "joinedDate", label: "Joined Date", type: "date" },
 ];
 
-export function CustomersTable({ customers }: { customers: Customer[] }) {
+export function CustomerTable({ customers }: { customers: Customer[] }) {
   const [records, setRecords] = React.useState(customers);
   const [selectedRecord, setSelectedRecord] = React.useState<Customer | null>(
     null

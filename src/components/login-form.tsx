@@ -46,23 +46,23 @@ export function LoginForm({
     setIsPending(false)
 
     if (result?.ok) {
-      toast.success("Login berhasil.")
-      // Tunggu session di-update di server sebelum redirect
+      toast.success("Login successful.")
+      // Wait for the server session to update before redirecting
       await new Promise(resolve => setTimeout(resolve, 500))
       router.push("/dashboard")
       return
     }
 
-    toast.error("Email atau password salah.")
+    toast.error("Incorrect email or password.")
   }
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle>Masuk ke akun Anda</CardTitle>
+          <CardTitle>Sign in to your account</CardTitle>
           <CardDescription>
-            Masukkan email Anda untuk masuk ke akun.
+            Enter your email to sign in to your account.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -81,12 +81,12 @@ export function LoginForm({
               </Field>
               <Field>
                 <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Kata Sandi</FieldLabel>
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
                   <Link
                     href="/login"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
-                    Lupa kata sandi?
+                    Forgot password?
                   </Link>
                 </div>
                 <Input
@@ -99,10 +99,10 @@ export function LoginForm({
               </Field>
               <Field>
                 <Button type="submit" disabled={isPending}>
-                  {isPending ? "Sedang masuk..." : "Masuk"}
+                  {isPending ? "Signing in..." : "Sign In"}
                 </Button>
                 <FieldDescription className="text-center">
-                  Belum punya akun? <Link href="/register">Daftar</Link>
+                  Do not have an account? <Link href="/register">Register</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

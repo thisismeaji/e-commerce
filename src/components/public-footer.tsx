@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { ProgressLink } from "@/components/navigation-progress";
 
 const footerLinks = [
-  { label: "Beranda", href: "/" },
-  { label: "Tentang", href: "/tentang" },
-  { label: "Produk", href: "/produk" },
-  { label: "Kontak", href: "/kontak" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/tentang" },
+  { label: "Products", href: "/produk" },
+  { label: "Contact", href: "/kontak" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -43,8 +43,8 @@ export function PublicFooter() {
         </div>
 
         <div className="flex flex-col items-center gap-2 border-t pt-6 text-center text-sm text-muted-foreground md:flex-row md:justify-between md:text-left">
-          <p>© 2026 E-Commerce. Semua hak dilindungi.</p>
-          <p>Katalog produk dan artikel untuk kebutuhan toko online.</p>
+          <p>© 2026 E-Commerce. All rights reserved.</p>
+          <p>Product catalog and articles for online store needs.</p>
         </div>
       </div>
     </footer>

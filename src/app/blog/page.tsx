@@ -15,8 +15,8 @@ export default function BlogPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold">Blog</h1>
           <p className="text-muted-foreground">
-            Arsip artikel terbaru tentang produk, belanja online, dan strategi
-            toko.
+            An archive of the latest articles about products, online shopping,
+            and store strategy.
           </p>
         </div>
 
@@ -49,8 +49,8 @@ export default function BlogPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Ringkasan singkat artikel dummy untuk membantu pengunjung
-                    memilih bacaan sebelum membuka halaman detail.
+                    A short summary of the dummy article to help visitors choose
+                    what to read before opening the detail page.
                   </p>
                 </CardContent>
               </Card>

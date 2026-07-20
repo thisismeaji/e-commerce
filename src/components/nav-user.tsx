@@ -80,7 +80,7 @@ export function NavUser({
               <DropdownMenuItem>
                 <CircleUserRoundIcon
                 />
-                Akun
+                Account
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCardIcon
@@ -97,7 +97,7 @@ export function NavUser({
             <DropdownMenuItem>
               <LogOutIcon
               />
-              Keluar
+              Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

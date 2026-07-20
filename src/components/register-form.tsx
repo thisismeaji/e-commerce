@@ -48,7 +48,7 @@ export function RegisterForm({ ...props }: React.ComponentProps<typeof Card>) {
 
     if (!response.ok) {
       setIsPending(false)
-      toast.error(data?.message ?? "Register gagal.")
+      toast.error(data?.message ?? "Registration failed.")
       return
     }
 
@@ -61,34 +61,34 @@ export function RegisterForm({ ...props }: React.ComponentProps<typeof Card>) {
     setIsPending(false)
 
     if (signInResult?.ok) {
-      toast.success("Register berhasil.")
+      toast.success("Registration successful.")
       router.push("/dashboard")
       router.refresh()
       return
     }
 
-    toast.success("Register berhasil. Silakan login.")
+    toast.success("Registration successful. Please sign in.")
     router.push("/login")
   }
 
   return (
     <Card {...props}>
       <CardHeader>
-        <CardTitle>Buat akun</CardTitle>
+        <CardTitle>Create an account</CardTitle>
         <CardDescription>
-          Masukkan informasi Anda untuk membuat akun.
+          Enter your information to create an account.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit}>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="name">Nama Lengkap</FieldLabel>
+              <FieldLabel htmlFor="name">Full Name</FieldLabel>
               <Input
                 id="name"
                 name="name"
                 type="text"
-                placeholder="Budi Santoso"
+                placeholder="John Doe"
                 autoComplete="name"
                 required
               />
@@ -104,11 +104,11 @@ export function RegisterForm({ ...props }: React.ComponentProps<typeof Card>) {
                 required
               />
               <FieldDescription>
-                Kami akan menggunakan email ini untuk menghubungi Anda.
+                We will use this email to contact you.
               </FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="password">Kata Sandi</FieldLabel>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input
                 id="password"
                 name="password"
@@ -117,12 +117,12 @@ export function RegisterForm({ ...props }: React.ComponentProps<typeof Card>) {
                 required
               />
               <FieldDescription>
-                Minimal 8 karakter dan menyertakan angka.
+                At least 8 characters and include a number.
               </FieldDescription>
             </Field>
             <Field>
               <FieldLabel htmlFor="confirm-password">
-                Konfirmasi Kata Sandi
+                Confirm Password
               </FieldLabel>
               <Input
                 id="confirm-password"
@@ -131,15 +131,15 @@ export function RegisterForm({ ...props }: React.ComponentProps<typeof Card>) {
                 autoComplete="new-password"
                 required
               />
-              <FieldDescription>Masukkan ulang kata sandi Anda.</FieldDescription>
+              <FieldDescription>Enter your password again.</FieldDescription>
             </Field>
             <FieldGroup>
               <Field>
                 <Button type="submit" disabled={isPending}>
-                  {isPending ? "Membuat akun..." : "Buat Akun"}
+                  {isPending ? "Creating account..." : "Create Account"}
                 </Button>
                 <FieldDescription className="px-6 text-center">
-                  Sudah punya akun? <Link href="/login">Masuk</Link>
+                  Already have an account? <Link href="/login">Sign In</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

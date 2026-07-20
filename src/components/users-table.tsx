@@ -60,7 +60,7 @@ const userFields: RecordField<UserTableUser>[] = [
   { key: "lastActivity", label: "Last Activity" },
 ];
 
-export function UsersTable({ users }: { users: UserTableUser[] }) {
+export function UserTable({ users }: { users: UserTableUser[] }) {
   const [records, setRecords] = React.useState(users);
   const [selectedRecord, setSelectedRecord] =
     React.useState<UserTableUser | null>(null);

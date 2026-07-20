@@ -26,12 +26,12 @@ export function NavMain({
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-2">
             <SidebarMenuButton
-              tooltip="Tambah Produk"
+              tooltip="Add Product"
               className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
             >
               <CirclePlusIcon
               />
-              <span>Tambah Produk</span>
+              <span>Add Product</span>
             </SidebarMenuButton>
             <Button
               size="icon"
@@ -40,7 +40,7 @@ export function NavMain({
             >
               <MailIcon
               />
-              <span className="sr-only">Kotak Masuk</span>
+              <span className="sr-only">Cityk Sign In</span>
             </Button>
           </SidebarMenuItem>
         </SidebarMenu>

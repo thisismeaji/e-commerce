@@ -19,8 +19,8 @@ import { getBlogSlug, type BlogArticle } from "@/lib/dashboard-dummy-data";
 const blogTableHeaders = [
   "No",
   "Thumbnail",
-  "Judul Artikel",
-  "Kategori",
+  "Article Title",
+  "Category",
   "Author",
   "Views",
   "Status",
