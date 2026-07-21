@@ -52,6 +52,8 @@ export default async function BlogPostPage({
           <img
             src={imageUrl}
             alt={article.title}
+            decoding="async"
+            fetchPriority="high"
             className="aspect-video w-full object-cover"
           />
           <CardHeader>

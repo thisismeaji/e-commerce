@@ -60,6 +60,9 @@ export default function Home() {
               key={slide.imageUrl}
               src={slide.imageUrl}
               alt={slide.alt}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : "low"}
               className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${
                 index === activeSlide ? "opacity-100" : "opacity-0"
               }`}

@@ -14,15 +14,7 @@ import {
 import {
   formatCurrency,
   getProductBySlug,
-  getProductSlug,
-  products,
 } from "@/lib/dashboard-dummy-data";
-
-export function generateStaticParams() {
-  return products.map((product) => ({
-    slug: getProductSlug(product.name),
-  }));
-}
 
 export default async function ProductCheckoutPage({
   params,
@@ -50,6 +42,8 @@ export default async function ProductCheckoutPage({
             <img
               src={imageUrl}
               alt={product.name}
+              decoding="async"
+              fetchPriority="high"
               className="aspect-square w-full object-cover sm:aspect-video lg:aspect-square"
             />
           </Card>
@@ -98,7 +92,7 @@ export default async function ProductCheckoutPage({
                   </div>
                 </div>
                 {isAvailable ? (
-                  <ProductActions product={product} slug={slug} />
+                  <ProductActions product={product} />
                 ) : (
                   <Button className="w-full" disabled>
                     Unavailable

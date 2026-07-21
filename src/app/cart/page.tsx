@@ -95,6 +95,8 @@ export default function CartPage() {
                     <img
                       src={imageUrl}
                       alt={item.name}
+                      loading="lazy"
+                      decoding="async"
                       className="size-20 rounded-md object-cover sm:size-24 animate-fade-in"
                     />
                     <div className="flex flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-start">

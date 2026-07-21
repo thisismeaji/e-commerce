@@ -3,15 +3,16 @@
 import * as React from "react";
 import {
   CommandIcon,
+  HeartIcon,
   MenuIcon,
   SearchIcon,
   ShoppingCartIcon,
   XIcon,
-  UserIcon,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useCart } from "@/components/cart-context";
+import { useFavorites } from "@/components/favorite-context";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,7 @@ export function PublicNavigation() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const searchInputRef = React.useRef<HTMLInputElement>(null);
   const { getCartCount } = useCart();
+  const { favoriteProductIds } = useFavorites();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -79,6 +81,7 @@ export function PublicNavigation() {
   }
 
   const count = mounted ? getCartCount() : 0;
+  const favoriteCount = mounted ? favoriteProductIds.length : 0;
 
   if (pathname.startsWith("/dashboard")) {
     return null;
@@ -118,10 +121,16 @@ export function PublicNavigation() {
             variant="ghost"
             size="icon"
             nativeButton={false}
-            render={<ProgressLink href="/login" />}
-            aria-label="Account"
+            render={<ProgressLink href="/favorit" />}
+            aria-label="Favorites"
+            className="relative"
           >
-            <UserIcon className="size-4" />
+            <HeartIcon className="size-4" />
+            {favoriteCount > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
+                {favoriteCount}
+              </span>
+            )}
           </Button>
           <Button
             variant="ghost"
@@ -149,6 +158,21 @@ export function PublicNavigation() {
             onClick={() => setIsSearchOpen((current) => !current)}
           >
             <SearchIcon className="size-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            nativeButton={false}
+            render={<ProgressLink href="/favorit" />}
+            aria-label="Favorites"
+            className="relative"
+          >
+            <HeartIcon className="size-4" />
+            {favoriteCount > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
+                {favoriteCount}
+              </span>
+            )}
           </Button>
           <Button
             variant="ghost"

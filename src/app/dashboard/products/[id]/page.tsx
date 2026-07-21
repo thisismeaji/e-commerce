@@ -14,14 +14,7 @@ import {
   enrichedOrders,
   formatCurrency,
   getProduct,
-  products,
 } from "@/lib/dashboard-dummy-data";
-
-export function generateStaticParams() {
-  return products.map((product) => ({
-    id: product.id,
-  }));
-}
 
 export default async function ProductDetailPage({
   params,
@@ -61,6 +54,8 @@ export default async function ProductDetailPage({
           <img
             src={imageUrl}
             alt={product.name}
+            loading="lazy"
+            decoding="async"
             className="aspect-video w-full object-cover"
           />
           <CardHeader>

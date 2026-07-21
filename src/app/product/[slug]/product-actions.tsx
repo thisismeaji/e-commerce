@@ -1,21 +1,22 @@
 "use client";
 
-import * as React from "react";
 import { useCart } from "@/components/cart-context";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/lib/dashboard-dummy-data";
 import { useRouter } from "next/navigation";
+import { HeartIcon } from "lucide-react";
+import { useFavorites } from "@/components/favorite-context";
 
 export function ProductActions({
   product,
-  slug,
 }: {
   product: Product;
-  slug: string;
 }) {
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const router = useRouter();
+  const isProductFavorite = isFavorite(product.id);
 
   const handleAddToCart = () => {
     addToCart({
@@ -41,11 +42,35 @@ export function ProductActions({
     router.push("/checkout");
   };
 
+  const handleToggleFavorite = () => {
+    const nextIsFavorite = toggleFavorite(product.id);
+
+    toast.success(
+      nextIsFavorite
+        ? `${product.name} added to favorites!`
+        : `${product.name} removed from favorites.`
+    );
+  };
+
   return (
     <div className="flex flex-col gap-2">
-      <Button className="w-full" onClick={handleAddToCart}>
-        Add to Cart
-      </Button>
+      <div className="flex gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Add to Favorites"
+          onClick={handleToggleFavorite}
+        >
+          <HeartIcon
+            className={`size-4 ${
+              isProductFavorite ? "fill-red-500 text-red-500" : ""
+            }`}
+          />
+        </Button>
+        <Button className="flex-1" onClick={handleAddToCart}>
+          Add to Cart
+        </Button>
+      </div>
       <Button
         variant="outline"
         className="w-full"

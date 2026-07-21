@@ -2,6 +2,8 @@ import { BlogTable } from "@/components/blog-table";
 import { blogArticles, type BlogArticle } from "@/lib/dashboard-dummy-data";
 import { getMongoDb } from "@/lib/mongodb";
 
+export const dynamic = "force-dynamic";
+
 async function getDatabaseArticles() {
   const db = await getMongoDb();
   const records = await db

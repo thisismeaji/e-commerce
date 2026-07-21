@@ -6,7 +6,6 @@ import {
   ChevronsLeftIcon,
   ChevronsRightIcon,
   HeartIcon,
-  PackageSearchIcon,
   ShoppingCartIcon,
 } from "lucide-react";
 import * as React from "react";
@@ -27,6 +26,7 @@ import {
   products,
 } from "@/lib/dashboard-dummy-data";
 import { useCart } from "@/components/cart-context";
+import { useFavorites } from "@/components/favorite-context";
 import { toast } from "sonner";
 
 const PRODUCTS_PER_PAGE = 12;
@@ -41,6 +41,7 @@ export default function ProductsPage() {
 
 function ProductsContent() {
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("search")?.trim() ?? "";
   const [pageIndex, setPageIndex] = React.useState(0);
@@ -81,37 +82,28 @@ function ProductsContent() {
     toast.success(`${product.name} has been added to your cart!`);
   };
 
+  const handleToggleFavorite = (product: typeof products[0]) => {
+    const nextIsFavorite = toggleFavorite(product.id);
+
+    toast.success(
+      nextIsFavorite
+        ? `${product.name} added to favorites!`
+        : `${product.name} removed from favorites.`
+    );
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="flex flex-1 flex-col">
-        <section className="relative flex min-h-[calc(70svh-4rem)] items-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="relative mx-auto flex w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <div className="flex max-w-2xl flex-col gap-6 text-white">
-              <div className="flex w-fit items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-sm">
-                <PackageSearchIcon className="size-4" />
-                100 dummy products
-              </div>
-              <div className="flex flex-col gap-4">
-                <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
-                  Products
-                </h1>
-                <p className="max-w-xl text-base text-white/80 sm:text-lg">
-                  Jelajahi katalog dummy dengan stok, harga, dan halaman detail
-                  yang sudah terhubung ke cart dan checkout.
-                </p>
-              </div>
-              <Button
-                nativeButton={false}
-                render={<a href="#product-catalog" />}
-              >
-                Lihat Katalog
-              </Button>
+        <section className="flex items-center pt-[64px] sm:pt-[128px]">
+          <div className="mx-auto flex w-full max-w-7xl justify-center">
+            <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+              <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
+                Product Kami
+              </h1>
+              <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer eu lectus eget lectus laoreet efficitur ac et eros. Quisque sit amet porttitor metus.
+              </p>
             </div>
           </div>
         </section>
@@ -120,53 +112,59 @@ function ProductsContent() {
           id="product-catalog"
           className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8"
         >
-          <div className="flex flex-col gap-2">
-            <h2 className="text-3xl font-semibold">Product Catalog</h2>
-            <p className="text-muted-foreground">
-              {searchQuery
-                ? `Search results for "${searchQuery}".`
-                : "A dummy product catalog connected to the checkout flow."}
-            </p>
-          </div>
-
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {currentPageProducts.length ? currentPageProducts.map((product) => {
               const productUrl = `/product/${getProductSlug(product.name)}`;
               const imageUrl = product.imageUrl.replace("w=96", "w=480");
               const isAvailable =
                 product.status === "Active" && product.stock > 0;
+              const isProductFavorite = isFavorite(product.id);
 
               return (
                 <Card key={product.id}>
                   <img
                     src={imageUrl}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-square w-full object-cover"
                   />
-                  <CardHeader>
-                    <div className="flex flex-col gap-1">
-                      <CardTitle>{product.name}</CardTitle>
-                      <CardDescription>{product.category}</CardDescription>
-                    </div>
+                  <CardHeader className="gap-2">
+                    <CardDescription className="text-xs">
+                      {product.category}
+                    </CardDescription>
+                    <CardTitle className="text-base font-medium leading-snug">
+                      {product.name}
+                    </CardTitle>
                   </CardHeader>
-                  <CardContent className="flex flex-col gap-2">
-                    <div className="text-2xl font-semibold">
+                  <CardContent className="flex items-end justify-between gap-3">
+                    <div className="text-lg font-semibold">
                       {formatCurrency(product.price)}
                     </div>
-                    <p className="text-sm text-muted-foreground">
-                      Stock: {product.stock}
-                    </p>
+                    <span
+                      className={`text-xs ${
+                        isAvailable
+                          ? "text-muted-foreground"
+                          : "text-destructive"
+                      }`}
+                    >
+                      {isAvailable ? `${product.stock} tersedia` : "Habis"}
+                    </span>
                   </CardContent>
                   <CardFooter className="gap-2">
                     <Button
                       variant="outline"
                       size="icon"
                       aria-label="Add to Favorites"
-                      onClick={() =>
-                        toast.success(`${product.name} added to favorites!`)
-                      }
+                      onClick={() => handleToggleFavorite(product)}
                     >
-                      <HeartIcon className="size-4" />
+                      <HeartIcon
+                        className={`size-4 ${
+                          isProductFavorite
+                            ? "fill-red-500 text-red-500"
+                            : ""
+                        }`}
+                      />
                     </Button>
                     <Button
                       className="flex-1"

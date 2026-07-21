@@ -9,6 +9,7 @@ const footerLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/tentang" },
   { label: "Products", href: "/produk" },
+  { label: "Favorites", href: "/favorit" },
   { label: "Contact", href: "/kontak" },
   { label: "Blog", href: "/blog" },
 ];

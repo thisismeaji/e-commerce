@@ -19,6 +19,8 @@ export default function BlogPage() {
           <img
             src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1920&q=80"
             alt=""
+            decoding="async"
+            fetchPriority="high"
             className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-black/55" />
@@ -68,6 +70,8 @@ export default function BlogPage() {
                     <img
                       src={imageUrl}
                       alt={article.title}
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-video w-full object-cover"
                     />
                   </ProgressLink>
