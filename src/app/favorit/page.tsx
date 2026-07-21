@@ -56,11 +56,11 @@ export default function FavoritesPage() {
 
   return (
     <main className="flex min-h-screen flex-col bg-background">
-      <section className="flex items-center pt-[64px] sm:pt-[128px]">
+      <section className="flex items-center pt-[64px] sm:pt-[96px]">
         <div className="mx-auto flex w-full max-w-7xl justify-center">
           <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
             <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
-              Produk Favorit kamu
+              Produk Favorit
             </h1>
             <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam

@@ -169,7 +169,48 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply bg-background;
+  }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+[data-slot="sheet-content"] {
+  transition-property: opacity, transform;
+}
+
+[data-slot="sheet-content"][data-side="right"][data-starting-style],
+[data-slot="sheet-content"][data-side="right"][data-ending-style] {
+  transform: translateX(100%) !important;
+}
+
+[data-slot="sheet-content"][data-side="left"][data-starting-style],
+[data-slot="sheet-content"][data-side="left"][data-ending-style] {
+  transform: translateX(-100%) !important;
+}
+
+[data-slot="sheet-content"][data-side="top"][data-starting-style],
+[data-slot="sheet-content"][data-side="top"][data-ending-style] {
+  transform: translateY(-100%) !important;
+}
+
+[data-slot="sheet-content"][data-side="bottom"][data-starting-style],
+[data-slot="sheet-content"][data-side="bottom"][data-ending-style] {
+  transform: translateY(100%) !important;
+}
+
+html:has([data-slot="sheet-content"]),
+body:has([data-slot="sheet-content"]) {
+  overflow: hidden;
+}
+
+html:has([data-slot="sheet-content"]) {
+  scrollbar-width: none;
+}
+
+html:has([data-slot="sheet-content"])::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }

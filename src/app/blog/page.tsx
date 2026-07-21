@@ -1,48 +1,32 @@
-import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
-
 import { ProgressLink } from "@/components/navigation-progress";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
+  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { blogArticles, getBlogSlug } from "@/lib/dashboard-dummy-data";
+
+const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 export default function BlogPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="flex flex-1 flex-col">
-        <section className="relative flex min-h-[calc(70svh-4rem)] items-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="relative mx-auto flex w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <div className="flex max-w-2xl flex-col gap-6 text-white">
-              <div className="flex w-fit items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-sm">
-                <NewspaperIcon className="size-4" />
-                Store insights
-              </div>
-              <div className="flex flex-col gap-4">
-                <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
-                  Blog
-                </h1>
-                <p className="max-w-xl text-base text-white/80 sm:text-lg">
-                  Baca artikel dummy tentang produk, belanja online, dan
-                  strategi sederhana untuk mengelola toko.
-                </p>
-              </div>
-              <Button nativeButton={false} render={<a href="#blog-archive" />}>
-                Lihat Artikel
-                <ArrowRightIcon data-icon="inline-end" />
-              </Button>
+        <section className="flex items-center pt-[64px] sm:pt-[96px]">
+          <div className="mx-auto flex w-full max-w-7xl justify-center">
+            <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+              <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
+                Blog
+              </h1>
+              <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+                eu lectus eget lectus laoreet efficitur ac et eros. Quisque sit
+                amet porttitor metus.
+              </p>
             </div>
           </div>
         </section>
@@ -51,21 +35,13 @@ export default function BlogPage() {
           id="blog-archive"
           className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8"
         >
-          <div className="flex flex-col gap-2">
-            <h2 className="text-3xl font-semibold">Article Archive</h2>
-            <p className="text-muted-foreground">
-              An archive of the latest articles about products, online shopping,
-              and store strategy.
-            </p>
-          </div>
-
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {blogArticles.map((article) => {
               const articleUrl = `/blog/${getBlogSlug(article.title)}`;
               const imageUrl = article.thumbnail.replace("w=96", "w=640");
 
               return (
-                <Card key={article.no}>
+                <Card key={article.no} className="pt-0">
                   <ProgressLink href={articleUrl}>
                     <img
                       src={imageUrl}
@@ -75,25 +51,23 @@ export default function BlogPage() {
                       className="aspect-video w-full object-cover"
                     />
                   </ProgressLink>
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-muted-foreground">
-                        {article.createdAt}
-                      </span>
-                      <Badge variant="outline">{article.category}</Badge>
+                  <CardHeader className="gap-3">
+                    <CardDescription className="text-xs">
+                      {article.category} -{" "}
+                      {dateFormatter.format(new Date(article.createdAt))}
+                    </CardDescription>
+                    <div className="flex flex-col gap-2">
+                      <h2 className="text-lg font-semibold leading-snug">
+                        <ProgressLink href={articleUrl}>
+                          {article.title}
+                        </ProgressLink>
+                      </h2>
+                      <CardDescription>
+                        A short summary of the dummy article to help visitors
+                        choose what to read before opening the detail page.
+                      </CardDescription>
                     </div>
-                    <CardTitle>
-                      <ProgressLink href={articleUrl}>
-                        {article.title}
-                      </ProgressLink>
-                    </CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      A short summary of the dummy article to help visitors
-                      choose what to read before opening the detail page.
-                    </p>
-                  </CardContent>
                 </Card>
               );
             })}

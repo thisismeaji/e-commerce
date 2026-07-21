@@ -25,10 +25,10 @@ import {
 } from "@/components/ui/sheet";
 
 const navigationItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/tentang" },
-  { label: "Products", href: "/produk" },
-  { label: "Contact", href: "/kontak" },
+  { label: "Beranda", href: "/" },
+  { label: "Tentang", href: "/tentang" },
+  { label: "Produk", href: "/produk" },
+  { label: "Kontak", href: "/kontak" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -83,6 +83,15 @@ export function PublicNavigation() {
   const count = mounted ? getCartCount() : 0;
   const favoriteCount = mounted ? favoriteProductIds.length : 0;
 
+  function isNavigationItemActive(href: string) {
+    if (href === "/") return pathname === "/";
+    if (href === "/produk") {
+      return pathname.startsWith("/produk") || pathname.startsWith("/product");
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   if (pathname.startsWith("/dashboard")) {
     return null;
   }
@@ -95,16 +104,27 @@ export function PublicNavigation() {
           <span className="text-base font-semibold">E-Commerce</span>
         </ProgressLink>
 
-        <nav className="hidden items-center gap-6 md:flex">
-          {navigationItems.map((item) => (
-            <ProgressLink
-              key={item.label}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </ProgressLink>
-          ))}
+        <nav className="hidden items-center gap-0 md:flex">
+          {navigationItems.map((item) => {
+            const isActive = isNavigationItemActive(item.href);
+
+            return (
+              <Button
+                key={item.label}
+                variant="ghost"
+                size="sm"
+                nativeButton={false}
+                render={<ProgressLink href={item.href} />}
+                className={`px-3 ${
+                  isActive
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {item.label}
+              </Button>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-0">
@@ -196,7 +216,7 @@ export function PublicNavigation() {
               <MenuIcon className="size-5" />
               <span className="sr-only">Open menu</span>
             </SheetTrigger>
-            <SheetContent side="right" className="sm:max-w-sm">
+            <SheetContent side="left" className="sm:max-w-sm">
               <SheetHeader>
                 <SheetTitle>
                   <span className="flex items-center gap-2">
@@ -206,16 +226,22 @@ export function PublicNavigation() {
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-2 px-4 mt-6">
-                {navigationItems.map((item) => (
-                  <ProgressLink
-                    key={item.label}
-                    href={item.href}
-                    className="rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.label}
-                  </ProgressLink>
-                ))}
+                {navigationItems.map((item) => {
+                  const isActive = isNavigationItemActive(item.href);
+
+                  return (
+                    <ProgressLink
+                      key={item.label}
+                      href={item.href}
+                      className={`rounded-md px-2 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground ${
+                        isActive ? "text-foreground" : "text-muted-foreground"
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </ProgressLink>
+                  );
+                })}
               </nav>
             </SheetContent>
           </Sheet>
@@ -223,16 +249,14 @@ export function PublicNavigation() {
       </div>
       {isSearchOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/20 px-4 pt-24 backdrop-blur-xs"
+          className="fixed inset-x-0 top-16 z-50 flex justify-center border-b bg-background px-4 py-3 sm:px-6 lg:px-8"
           role="dialog"
           aria-modal="true"
           aria-label="Search products"
-          onClick={() => setIsSearchOpen(false)}
         >
           <form
-            className="flex w-full max-w-2xl items-center gap-2 rounded-lg border bg-background p-3 shadow-lg"
+            className="mx-auto flex w-full max-w-2xl items-center gap-2"
             onSubmit={submitSearch}
-            onClick={(event) => event.stopPropagation()}
           >
             <SearchIcon className="size-4 text-muted-foreground" />
             <Input
@@ -240,7 +264,7 @@ export function PublicNavigation() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search products..."
-              className="h-9"
+              className="h-9 border-0 px-0 shadow-none focus-visible:ring-0"
             />
             <Button type="submit" size="sm">
               Search

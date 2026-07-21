@@ -1,11 +1,4 @@
-import {
-  ArrowRightIcon,
-  ClockIcon,
-  HeadphonesIcon,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
-} from "lucide-react";
+import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -45,34 +38,15 @@ export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="flex flex-1 flex-col">
-        <section className="relative flex min-h-[calc(70svh-4rem)] items-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="relative mx-auto flex w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <div className="flex max-w-2xl flex-col gap-6 text-white">
-              <div className="flex w-fit items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-sm">
-                <HeadphonesIcon className="size-4" />
-                Customer support
-              </div>
-              <div className="flex flex-col gap-4">
-                <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
-                  Contact
-                </h1>
-                <p className="max-w-xl text-base text-white/80 sm:text-lg">
-                  Hubungi kami untuk konsultasi produk, pertanyaan order, atau
-                  kebutuhan kerja sama toko online.
-                </p>
-              </div>
-              <Button nativeButton={false} render={<a href="#contact-form" />}>
-                Kirim Pesan
-                <ArrowRightIcon data-icon="inline-end" />
-              </Button>
+        <section className="flex items-center pt-[64px] sm:pt-[96px]">
+          <div className="mx-auto flex w-full max-w-7xl justify-center">
+            <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+              <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
+                Kontak Kami
+              </h1>
+              <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer eu lectus eget lectus laoreet efficitur ac et eros. Quisque sit amet porttitor metus.
+              </p>
             </div>
           </div>
         </section>
