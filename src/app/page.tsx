@@ -1,10 +1,7 @@
 "use client";
 
-import { ArrowRightIcon, ShoppingBagIcon } from "lucide-react";
 import * as React from "react";
 
-import { ProgressLink } from "@/components/navigation-progress";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const featuredCategories = [
@@ -24,19 +21,16 @@ const featuredCategories = [
 
 const heroSlides = [
   {
-    imageUrl:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80",
-    alt: "Modern retail store display",
+    imageUrl: "/baner1.png",
+    alt: "Banner 1",
   },
   {
-    imageUrl:
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80",
-    alt: "Shopping bags and clothing store",
+    imageUrl: "/baner2.png",
+    alt: "Banner 2",
   },
   {
-    imageUrl:
-      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1920&q=80",
-    alt: "Online shopping desk setup",
+    imageUrl: "/baner3.png",
+    alt: "Banner 3",
   },
 ];
 
@@ -54,65 +48,36 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <main className="flex flex-1 flex-col">
-        <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden">
-          {heroSlides.map((slide, index) => (
-            <img
-              key={slide.imageUrl}
-              src={slide.imageUrl}
-              alt={slide.alt}
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-              fetchPriority={index === 0 ? "high" : "low"}
-              className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${
-                index === activeSlide ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="relative mx-auto flex w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <div className="flex max-w-2xl flex-col gap-6 text-white">
-              <div className="flex w-fit items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-sm">
-                <ShoppingBagIcon className="size-4" />
-                Belanja santai, checkout cepat
-              </div>
-              <div className="flex flex-col gap-4">
-                <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
-                  E-Commerce
-                </h1>
-                <p className="max-w-xl text-base text-white/80 sm:text-lg">
-                  Temukan produk dummy pilihan dengan tampilan bersih, stok
-                  jelas, dan alur checkout yang gampang dipahami.
-                </p>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
-                  Lihat Produk
-                  <ArrowRightIcon data-icon="inline-end" />
-                </Button>
-                <Button
-                  variant="secondary"
-                  nativeButton={false}
-                  render={<ProgressLink href="/blog" />}
-                >
-                  Baca Blog
-                </Button>
+        <section className="pt-6 sm:pt-8">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl">
+              {heroSlides.map((slide, index) => (
+                <img
+                  key={slide.imageUrl}
+                  src={slide.imageUrl}
+                  alt={slide.alt}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${
+                    index === activeSlide ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center justify-center gap-2">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={slide.imageUrl}
+                    type="button"
+                    className={`h-2 rounded-full bg-background transition-all ${
+                      index === activeSlide ? "w-6 opacity-100" : "w-2 opacity-60"
+                    }`}
+                    aria-label={`Show banner ${index + 1}`}
+                    onClick={() => setActiveSlide(index)}
+                  />
+                ))}
               </div>
             </div>
-          </div>
-          <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center justify-center gap-2">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.imageUrl}
-                type="button"
-                className={`h-2.5 rounded-full transition-all ${
-                  index === activeSlide
-                    ? "w-8 bg-white"
-                    : "w-2.5 bg-white/50 hover:bg-white/75"
-                }`}
-                aria-label={`Show slide ${index + 1}`}
-                onClick={() => setActiveSlide(index)}
-              />
-            ))}
           </div>
         </section>
 
