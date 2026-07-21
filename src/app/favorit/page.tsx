@@ -48,14 +48,14 @@ export default function FavoritesPage() {
 
   if (!isLoaded) {
     return (
-      <main className="flex min-h-screen flex-col bg-background">
+      <main className="flex flex-col bg-background">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8" />
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-background">
+    <main className="flex flex-col bg-background">
       <section className="flex items-center pt-[64px] sm:pt-[96px]">
         <div className="mx-auto flex w-full max-w-7xl justify-center">
           <div className="flex max-w-2xl flex-col items-center gap-4 text-center">

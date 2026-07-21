@@ -55,13 +55,6 @@ export default function ContactPage() {
           id="contact-form"
           className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:px-8"
         >
-          <div className="flex max-w-3xl flex-col gap-3">
-            <h2 className="text-3xl font-semibold">Get in Touch</h2>
-            <p className="text-muted-foreground">
-              Contact us for product consultations, order questions, or online
-              store partnership needs.
-            </p>
-          </div>
 
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">

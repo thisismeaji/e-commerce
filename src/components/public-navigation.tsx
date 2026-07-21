@@ -72,8 +72,8 @@ export function PublicNavigation() {
 
     const query = searchQuery.trim();
     const nextUrl = query
-      ? `/produk?search=${encodeURIComponent(query)}#product-catalog`
-      : "/produk#product-catalog";
+      ? `/produk/search?q=${encodeURIComponent(query)}`
+      : "/produk/search";
 
     router.push(nextUrl);
     setIsSearchOpen(false);

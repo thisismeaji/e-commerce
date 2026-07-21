@@ -51,37 +51,60 @@ export default function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <main className="flex min-h-screen flex-col bg-background">
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-6 px-4 py-24 text-center sm:px-6 lg:px-8">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-muted">
-            <ShoppingBagIcon className="h-10 w-10 text-muted-foreground" />
+      <main className="flex flex-col bg-background">
+        <section className="flex items-center pt-[64px] sm:pt-[96px]">
+          <div className="mx-auto flex w-full max-w-7xl justify-center">
+            <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+              <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
+                Keranjang Belanja
+              </h1>
+              <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+                Simpan produk pilihanmu di sini sebelum melanjutkan ke proses
+                checkout.
+              </p>
+            </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              Your Cart Is Empty
-            </h1>
-            <p className="text-muted-foreground">
-              You have not added any products to your cart yet.
-            </p>
-          </div>
-          <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
-            Start Shopping
-          </Button>
-        </div>
+        </section>
+
+        <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:px-8">
+          <Card>
+            <CardHeader className="items-center text-center">
+              <div className="flex size-12 items-center justify-center rounded-full bg-muted">
+                <ShoppingBagIcon className="size-5 text-muted-foreground" />
+              </div>
+              <CardTitle>Keranjang masih kosong</CardTitle>
+              <CardDescription>
+                Tambahkan produk ke keranjang untuk melihat ringkasan belanja.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex justify-center">
+              <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
+                Lihat Produk
+              </Button>
+            </CardContent>
+          </Card>
+        </section>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-background">
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">Shopping Cart</h1>
-          <p className="text-muted-foreground">
-            Manage the products you selected before continuing to checkout.
-          </p>
+    <main className="flex flex-col bg-background">
+      <section className="flex items-center pt-[64px] sm:pt-[96px]">
+        <div className="mx-auto flex w-full max-w-7xl justify-center">
+          <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+            <h1 className="text-2xl font-semibold sm:text-3xl lg:text-4xl">
+              Keranjang Belanja
+            </h1>
+            <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+              Kelola produk yang sudah kamu pilih sebelum menyelesaikan
+              pembelian.
+            </p>
+          </div>
         </div>
+      </section>
 
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* List of items */}
           <div className="flex flex-col gap-4">
@@ -203,7 +226,7 @@ export default function CartPage() {
             </Card>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

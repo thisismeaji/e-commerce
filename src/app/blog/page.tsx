@@ -14,7 +14,7 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
 
 export default function BlogPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex flex-col bg-background">
       <main className="flex flex-1 flex-col">
         <section className="flex items-center pt-[64px] sm:pt-[96px]">
           <div className="mx-auto flex w-full max-w-7xl justify-center">
