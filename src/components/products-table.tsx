@@ -157,7 +157,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                         },
                         {
                           ...productActions[1],
-                          href: `/product/${getProductSlug(product.name)}`,
+                          href: `/produk/${getProductSlug(product.name)}`,
                         },
                         {
                           ...productActions[2],

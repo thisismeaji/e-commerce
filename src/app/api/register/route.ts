@@ -9,13 +9,13 @@ const registerSchema = z
     email: z.email("Email is invalid.").trim().toLowerCase(),
     password: z
       .string()
-      .min(8, "Password must be at least 8 characters.")
-      .regex(/[A-Za-z]/, "Password must include a letter.")
-      .regex(/[0-9]/, "Password must include a number."),
+      .min(8, "Kata sandi minimal 8 karakter.")
+      .regex(/[A-Za-z]/, "Kata sandi harus menyertakan huruf.")
+      .regex(/[0-9]/, "Kata sandi harus menyertakan angka."),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "Konfirmasi kata sandi tidak cocok.",
     path: ["confirmPassword"],
   });
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       {
-        message: parsed.error.issues[0]?.message ?? "Registration data is invalid.",
+        message: parsed.error.issues[0]?.message ?? "Data pendaftaran tidak valid.",
       },
       { status: 400 }
     );

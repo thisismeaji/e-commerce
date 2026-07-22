@@ -60,7 +60,7 @@ function SearchContent() {
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    toast.success(`${product.name} has been added to your cart!`);
+    toast.success(`${product.name} berhasil ditambahkan ke keranjang.`);
   };
 
   const handleToggleFavorite = (product: typeof products[0]) => {
@@ -68,8 +68,8 @@ function SearchContent() {
 
     toast.success(
       nextIsFavorite
-        ? `${product.name} added to favorites!`
-        : `${product.name} removed from favorites.`
+        ? `${product.name} ditambahkan ke favorit.`
+        : `${product.name} dihapus dari favorit.`
     );
   };
 
@@ -110,7 +110,7 @@ function SearchContent() {
         {searchResults.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {searchResults.map((product) => {
-              const productUrl = `/product/${getProductSlug(product.name)}`;
+              const productUrl = `/produk/${getProductSlug(product.name)}`;
               const imageUrl = product.imageUrl.replace("w=96", "w=480");
               const isAvailable =
                 product.status === "Active" && product.stock > 0;
@@ -152,7 +152,7 @@ function SearchContent() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label="Add to Favorites"
+                      aria-label="Tambahkan ke favorit"
                       onClick={() => handleToggleFavorite(product)}
                     >
                       <HeartIcon
@@ -169,13 +169,13 @@ function SearchContent() {
                       nativeButton={false}
                       render={<ProgressLink href={productUrl} />}
                     >
-                      {isAvailable ? "View Product" : "Unavailable"}
+                      {isAvailable ? "Lihat Produk" : "Tidak tersedia"}
                     </Button>
                     <Button
                       variant="outline"
                       size="icon"
                       disabled={!isAvailable}
-                      aria-label="Add to Cart"
+                      aria-label="Tambahkan ke keranjang"
                       onClick={() => handleAddToCart(product)}
                     >
                       <ShoppingCartIcon className="size-4" />

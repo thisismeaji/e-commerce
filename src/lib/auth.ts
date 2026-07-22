@@ -18,7 +18,7 @@ export const authOptions: AuthOptions = {
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
+        password: { label: "Kata sandi", type: "password" },
       },
       authorize: async (credentials) => {
         if (!credentials?.email || !credentials?.password) return null;
@@ -50,7 +50,7 @@ export const authOptions: AuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET,
   pages: {
-    signIn: "/login",
+    signIn: "/masuk",
   },
   callbacks: {
     async jwt({ token, user }) {

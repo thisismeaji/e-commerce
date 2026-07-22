@@ -68,27 +68,27 @@ export default async function ProductCheckoutPage({
                   {formatCurrency(product.price)}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Dummy product for the checkout flow. This product data is
-                  connected from the dashboard product list.
+                  Produk contoh untuk alur pembayaran. Data produk ini
+                  terhubung dari daftar produk dashboard.
                 </p>
                 <div className="grid grid-cols-2 gap-4">
-                  <ProductMeta label="Product ID" value={product.id} />
-                  <ProductMeta label="Stock" value={`${product.stock}`} />
-                  <ProductMeta label="Created" value={product.createdDate} />
-                  <ProductMeta label="Category" value={product.category} />
+                  <ProductMeta label="ID Produk" value={product.id} />
+                  <ProductMeta label="Stok" value={`${product.stock}`} />
+                  <ProductMeta label="Dibuat" value={product.createdDate} />
+                  <ProductMeta label="Kategori" value={product.category} />
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Checkout</CardTitle>
-                <CardDescription>Review the order summary.</CardDescription>
+                <CardTitle>Pembayaran</CardTitle>
+                <CardDescription>Tinjau ringkasan pesanan.</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3 text-sm">
                   <SummaryRow label="Subtotal" value={formatCurrency(subtotal)} />
-                  <SummaryRow label="Shipping" value={formatCurrency(shipping)} />
+                  <SummaryRow label="Pengiriman" value={formatCurrency(shipping)} />
                   <div className="border-t pt-3">
                     <SummaryRow label="Total" value={formatCurrency(total)} />
                   </div>
@@ -97,7 +97,7 @@ export default async function ProductCheckoutPage({
                   <ProductActions product={product} />
                 ) : (
                   <Button className="w-full" disabled>
-                    Unavailable
+                    Tidak tersedia
                   </Button>
                 )}
               </CardContent>
@@ -111,9 +111,9 @@ export default async function ProductCheckoutPage({
 
 function getStatusLabel(status: string) {
   const labels: Record<string, string> = {
-    Active: "Active",
+    Active: "Aktif",
     Draft: "Draft",
-    "Out of Stock": "Out of Stock",
+    "Out of Stock": "Stok habis",
   };
 
   return labels[status] ?? status;

@@ -8,7 +8,7 @@ export async function proxy(request: NextRequest) {
   });
 
   if (!token) {
-    const loginUrl = new URL("/login", request.url);
+    const loginUrl = new URL("/masuk", request.url);
     loginUrl.searchParams.set("callbackUrl", request.nextUrl.href);
 
     return NextResponse.redirect(loginUrl);

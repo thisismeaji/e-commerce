@@ -12,7 +12,7 @@ const footerSections = [
       { label: "Beranda", href: "/" },
       { label: "Produk", href: "/produk" },
       { label: "Favorit", href: "/favorit" },
-      { label: "Keranjang", href: "/cart" },
+      { label: "Keranjang", href: "/keranjang" },
     ],
   },
   {
@@ -27,28 +27,28 @@ const footerSections = [
   {
     title: "Akun",
     links: [
-      { label: "Masuk", href: "/login" },
-      { label: "Daftar", href: "/register" },
-      { label: "Checkout", href: "/checkout" },
+      { label: "Masuk", href: "/masuk" },
+      { label: "Daftar", href: "/daftar" },
+      { label: "Pembayaran", href: "/pembayaran" },
       { label: "Dashboard", href: "/dashboard" },
     ],
   },
   {
     title: "Kategori",
     links: [
-      { label: "Apparel", href: "/produk?search=Apparel" },
-      { label: "Accessories", href: "/produk?search=Accessories" },
-      { label: "Home", href: "/produk?search=Home" },
-      { label: "Electronics", href: "/produk?search=Electronics" },
+      { label: "Pakaian", href: "/produk?cari=Apparel" },
+      { label: "Aksesori", href: "/produk?cari=Accessories" },
+      { label: "Rumah", href: "/produk?cari=Home" },
+      { label: "Elektronik", href: "/produk?cari=Electronics" },
     ],
   },
   {
     title: "Lainnya",
     links: [
       { label: "Produk terbaru", href: "/produk" },
-      { label: "Artikel terbaru", href: "/blog" },
-      { label: "Customer support", href: "/kontak" },
-      { label: "Admin area", href: "/dashboard" },
+      { label: "Blog terbaru", href: "/blog" },
+      { label: "Bantuan pelanggan", href: "/kontak" },
+      { label: "Area admin", href: "/dashboard" },
     ],
   },
 ];
@@ -87,7 +87,7 @@ export function PublicFooter() {
         </div>
 
         <div className="flex flex-col gap-3 border-t py-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p>&copy; 2026 E-Commerce. All rights reserved.</p>
+          <p>&copy; 2026 E-Commerce. Semua hak dilindungi.</p>
           <div className="flex flex-wrap gap-0 md:justify-end">
             <ProgressLink
               href="#"

@@ -7,7 +7,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
   title: "E-Commerce",
-  description: "A modern e-commerce app built with Next.js and shadcn/ui",
+  description: "Aplikasi e-commerce modern yang dibuat dengan Next.js dan shadcn/ui",
 };
 
 export default function RootLayout({

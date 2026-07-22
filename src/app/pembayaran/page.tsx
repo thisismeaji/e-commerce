@@ -52,14 +52,14 @@ export default function CartCheckoutPage() {
           </div>
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-semibold tracking-tight">
-              No Orders
+              Belum ada pesanan
             </h1>
             <p className="text-muted-foreground">
-              Your cart is empty. You cannot proceed to checkout.
+              Keranjang kamu kosong. Kamu belum bisa melanjutkan pembayaran.
             </p>
           </div>
           <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
-            Start Shopping
+            Mulai belanja
           </Button>
         </div>
       </main>
@@ -74,7 +74,7 @@ export default function CartCheckoutPage() {
     setTimeout(() => {
       setIsSubmitting(false);
       clearCart();
-      toast.success("Order placed successfully. Thank you for shopping.");
+      toast.success("Pesanan berhasil dibuat. Terima kasih sudah berbelanja.");
       router.push("/");
     }, 1500);
   };
@@ -83,9 +83,9 @@ export default function CartCheckoutPage() {
     <main className="flex min-h-screen flex-col bg-background">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">Checkout</h1>
+          <h1 className="text-3xl font-semibold">Pembayaran</h1>
           <p className="text-muted-foreground">
-            Complete your details to finish your order.
+            Lengkapi data kamu untuk menyelesaikan pesanan.
           </p>
         </div>
 
@@ -96,19 +96,19 @@ export default function CartCheckoutPage() {
           <div className="flex flex-col gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Customer Information</CardTitle>
-                <CardDescription>Customer contact details.</CardDescription>
+                <CardTitle>Informasi pelanggan</CardTitle>
+                <CardDescription>Detail kontak pelanggan.</CardDescription>
               </CardHeader>
               <CardContent>
                 <FieldGroup>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field>
-                      <FieldLabel htmlFor="first-name">First Name</FieldLabel>
-                      <Input id="first-name" placeholder="First name" required />
+                      <FieldLabel htmlFor="first-name">Nama depan</FieldLabel>
+                      <Input id="first-name" placeholder="Nama depan" required />
                     </Field>
                     <Field>
-                      <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
-                      <Input id="last-name" placeholder="Last name" required />
+                      <FieldLabel htmlFor="last-name">Nama belakang</FieldLabel>
+                      <Input id="last-name" placeholder="Nama belakang" required />
                     </Field>
                   </div>
                   <Field>
@@ -116,8 +116,8 @@ export default function CartCheckoutPage() {
                     <Input id="email" type="email" placeholder="nama@example.com" required />
                   </Field>
                   <Field>
-                    <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
-                    <Input id="phone" type="tel" placeholder="Phone number" required />
+                    <FieldLabel htmlFor="phone">Nomor telepon</FieldLabel>
+                    <Input id="phone" type="tel" placeholder="Nomor telepon" required />
                   </Field>
                 </FieldGroup>
               </CardContent>
@@ -125,23 +125,23 @@ export default function CartCheckoutPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Address Shipping</CardTitle>
-                <CardDescription>Destination shipping address.</CardDescription>
+                <CardTitle>Alamat pengiriman</CardTitle>
+                <CardDescription>Alamat tujuan pengiriman.</CardDescription>
               </CardHeader>
               <CardContent>
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="address">Address</FieldLabel>
-                    <Input id="address" placeholder="Full address" required />
+                    <FieldLabel htmlFor="address">Alamat</FieldLabel>
+                    <Input id="address" placeholder="Alamat lengkap" required />
                   </Field>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field>
-                      <FieldLabel htmlFor="city">City</FieldLabel>
-                      <Input id="city" placeholder="City" required />
+                      <FieldLabel htmlFor="city">Kota</FieldLabel>
+                      <Input id="city" placeholder="Kota" required />
                     </Field>
                     <Field>
-                      <FieldLabel htmlFor="postal-code">Postal Code</FieldLabel>
-                      <Input id="postal-code" placeholder="Postal code" required />
+                      <FieldLabel htmlFor="postal-code">Kode pos</FieldLabel>
+                      <Input id="postal-code" placeholder="Kode pos" required />
                     </Field>
                   </div>
                 </FieldGroup>
@@ -151,8 +151,8 @@ export default function CartCheckoutPage() {
 
           <Card className="h-fit">
             <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
-              <CardDescription>Review products before payment.</CardDescription>
+              <CardTitle>Ringkasan pesanan</CardTitle>
+              <CardDescription>Tinjau produk sebelum membayar.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="flex flex-col gap-4 max-h-[300px] overflow-y-auto pr-1">
@@ -172,7 +172,7 @@ export default function CartCheckoutPage() {
                           {item.name}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          Quantity: {item.quantity}
+                          Jumlah: {item.quantity}
                         </div>
                         <div className="text-sm font-semibold mt-0.5">
                           {formatCurrency(item.price * item.quantity)}
@@ -191,11 +191,11 @@ export default function CartCheckoutPage() {
                   <span>{formatCurrency(subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Shipping</span>
+                  <span className="text-muted-foreground">Pengiriman</span>
                   <span>{formatCurrency(shipping)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Tax (11%)</span>
+                  <span className="text-muted-foreground">Pajak (11%)</span>
                   <span>{formatCurrency(tax)}</span>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export default function CartCheckoutPage() {
               </div>
 
               <Button type="submit" className="w-full mt-2" disabled={isSubmitting}>
-                {isSubmitting ? "Processing..." : "Place Order"}
+                {isSubmitting ? "Memproses..." : "Buat pesanan"}
               </Button>
             </CardContent>
           </Card>

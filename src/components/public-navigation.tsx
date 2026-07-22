@@ -72,8 +72,8 @@ export function PublicNavigation() {
 
     const query = searchQuery.trim();
     const nextUrl = query
-      ? `/produk/search?q=${encodeURIComponent(query)}`
-      : "/produk/search";
+      ? `/produk/cari?q=${encodeURIComponent(query)}`
+      : "/produk/cari";
 
     router.push(nextUrl);
     setIsSearchOpen(false);
@@ -86,7 +86,7 @@ export function PublicNavigation() {
   function isNavigationItemActive(href: string) {
     if (href === "/") return pathname === "/";
     if (href === "/produk") {
-      return pathname.startsWith("/produk") || pathname.startsWith("/product");
+      return pathname.startsWith("/produk");
     }
 
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -132,7 +132,7 @@ export function PublicNavigation() {
             variant="ghost"
             size="icon"
             type="button"
-            aria-label="Search"
+            aria-label="Cari"
             onClick={() => setIsSearchOpen((current) => !current)}
           >
             <SearchIcon className="size-4" />
@@ -142,7 +142,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/favorit" />}
-            aria-label="Favorites"
+            aria-label="Favorit"
             className="relative"
           >
             <HeartIcon className="size-4" />
@@ -156,8 +156,8 @@ export function PublicNavigation() {
             variant="ghost"
             size="icon"
             nativeButton={false}
-            render={<ProgressLink href="/cart" />}
-            aria-label="Cart"
+            render={<ProgressLink href="/keranjang" />}
+            aria-label="Keranjang"
             className="relative"
           >
             <ShoppingCartIcon className="size-4" />
@@ -174,7 +174,7 @@ export function PublicNavigation() {
             variant="ghost"
             size="icon"
             type="button"
-            aria-label="Search"
+            aria-label="Cari"
             onClick={() => setIsSearchOpen((current) => !current)}
           >
             <SearchIcon className="size-4" />
@@ -184,7 +184,7 @@ export function PublicNavigation() {
             size="icon"
             nativeButton={false}
             render={<ProgressLink href="/favorit" />}
-            aria-label="Favorites"
+            aria-label="Favorit"
             className="relative"
           >
             <HeartIcon className="size-4" />
@@ -198,8 +198,8 @@ export function PublicNavigation() {
             variant="ghost"
             size="icon"
             nativeButton={false}
-            render={<ProgressLink href="/cart" />}
-            aria-label="Cart"
+            render={<ProgressLink href="/keranjang" />}
+            aria-label="Keranjang"
             className="relative"
           >
             <ShoppingCartIcon className="size-4" />
@@ -214,7 +214,7 @@ export function PublicNavigation() {
               render={<Button variant="ghost" size="icon" />}
             >
               <MenuIcon className="size-5" />
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">Buka menu</span>
             </SheetTrigger>
             <SheetContent side="left" className="sm:max-w-sm">
               <SheetHeader>
@@ -252,7 +252,7 @@ export function PublicNavigation() {
           className="fixed inset-x-0 top-16 z-50 flex justify-center border-b bg-background px-4 py-3 sm:px-6 lg:px-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Search products"
+          aria-label="Cari produk"
         >
           <form
             className="mx-auto flex w-full max-w-2xl items-center gap-2"
@@ -263,17 +263,17 @@ export function PublicNavigation() {
               ref={searchInputRef}
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search products..."
+              placeholder="Cari produk..."
               className="h-9 border-0 px-0 shadow-none focus-visible:ring-0"
             />
             <Button type="submit" size="sm">
-              Search
+              Cari
             </Button>
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              aria-label="Close search"
+              aria-label="Tutup pencarian"
               onClick={() => setIsSearchOpen(false)}
             >
               <XIcon className="size-4" />

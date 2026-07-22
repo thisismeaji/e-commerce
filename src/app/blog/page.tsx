@@ -66,8 +66,8 @@ export default function BlogPage() {
                         </ProgressLink>
                       </h2>
                       <CardDescription>
-                        A short summary of the dummy article to help visitors
-                        choose what to read before opening the detail page.
+                        Ringkasan singkat artikel contoh untuk membantu
+                        pengunjung memilih bacaan sebelum membuka detail.
                       </CardDescription>
                     </div>
                   </CardHeader>

@@ -110,7 +110,7 @@ export default function CartPage() {
           {/* List of items */}
           <div className="flex flex-col gap-4">
             {cartItems.map((item) => {
-              const productUrl = `/product/${getProductSlug(item.name)}`;
+              const productUrl = `/produk/${getProductSlug(item.name)}`;
               const imageUrl = item.imageUrl.replace("w=96", "w=480");
 
               return (
@@ -133,7 +133,7 @@ export default function CartPage() {
                           {item.name}
                         </ProgressLink>
                         <span className="text-xs text-muted-foreground">
-                          Category: {item.category}
+                          Kategori: {item.category}
                         </span>
                         <span className="text-base font-semibold mt-1">
                           {formatCurrency(item.price)}
@@ -175,7 +175,7 @@ export default function CartPage() {
                           className="size-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => {
                             removeFromCart(item.id);
-                            toast.success(`${item.name} removed from cart.`);
+                            toast.success(`${item.name} dihapus dari keranjang.`);
                           }}
                         >
                           <Trash2Icon className="size-4" />
@@ -189,12 +189,12 @@ export default function CartPage() {
             })}
           </div>
 
-          {/* Cart Summary */}
+          {/* Ringkasan keranjang */}
           <div>
             <Card className="sticky top-20">
               <CardHeader>
-                <CardTitle>Shopping Summary</CardTitle>
-                <CardDescription>A breakdown of your shopping costs.</CardDescription>
+                <CardTitle>Ringkasan belanja</CardTitle>
+                <CardDescription>Rincian biaya belanja kamu.</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3 text-sm">
@@ -203,11 +203,11 @@ export default function CartPage() {
                     <span>{formatCurrency(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Shipping</span>
+                    <span className="text-muted-foreground">Pengiriman</span>
                     <span>{formatCurrency(shipping)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Tax (11%)</span>
+                    <span className="text-muted-foreground">Pajak (11%)</span>
                     <span>{formatCurrency(tax)}</span>
                   </div>
                   <Separator />
@@ -220,9 +220,9 @@ export default function CartPage() {
                 <Button
                   className="w-full mt-2"
                   nativeButton={false}
-                  render={<ProgressLink href="/checkout" />}
+                  render={<ProgressLink href="/pembayaran" />}
                 >
-                  Proceed to Checkout
+                  Lanjut ke pembayaran
                 </Button>
               </CardContent>
             </Card>

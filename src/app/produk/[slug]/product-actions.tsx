@@ -27,7 +27,7 @@ export function ProductActions({
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    toast.success(`${product.name} has been added to your cart!`);
+    toast.success(`${product.name} berhasil ditambahkan ke keranjang.`);
   };
 
   const handleCheckout = () => {
@@ -39,7 +39,7 @@ export function ProductActions({
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    router.push("/checkout");
+    router.push("/pembayaran");
   };
 
   const handleToggleFavorite = () => {
@@ -47,8 +47,8 @@ export function ProductActions({
 
     toast.success(
       nextIsFavorite
-        ? `${product.name} added to favorites!`
-        : `${product.name} removed from favorites.`
+        ? `${product.name} ditambahkan ke favorit.`
+        : `${product.name} dihapus dari favorit.`
     );
   };
 
@@ -58,7 +58,7 @@ export function ProductActions({
         <Button
           variant="outline"
           size="icon"
-          aria-label="Add to Favorites"
+          aria-label="Tambahkan ke favorit"
           onClick={handleToggleFavorite}
         >
           <HeartIcon
@@ -68,7 +68,7 @@ export function ProductActions({
           />
         </Button>
         <Button className="flex-1" onClick={handleAddToCart}>
-          Add to Cart
+          Tambahkan ke keranjang
         </Button>
       </div>
       <Button
@@ -76,7 +76,7 @@ export function ProductActions({
         className="w-full"
         onClick={handleCheckout}
       >
-        Proceed to Checkout
+        Lanjut ke pembayaran
       </Button>
     </div>
   );

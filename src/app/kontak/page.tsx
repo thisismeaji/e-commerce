@@ -18,18 +18,18 @@ const contactItems = [
     icon: MailIcon,
   },
   {
-    title: "Phone",
+    title: "Telepon",
     description: "+62 812-4400-1001",
     icon: PhoneIcon,
   },
   {
-    title: "Address",
+    title: "Alamat",
     description: "Jakarta, Indonesia",
     icon: MapPinIcon,
   },
   {
-    title: "Business Hours",
-    description: "Monday - Friday, 09:00 - 17:00 WIB",
+    title: "Jam operasional",
+    description: "Senin - Jumat, 09:00 - 17:00 WIB",
     icon: ClockIcon,
   },
 ];
@@ -79,16 +79,16 @@ export default function ContactPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Free Consultation</CardTitle>
+                <CardTitle>Konsultasi gratis</CardTitle>
                 <CardDescription>
-                  Fill in the brief form below and our team will contact you.
+                  Isi formulir singkat di bawah ini dan tim kami akan menghubungi kamu.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form className="grid gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" name="name" placeholder="Your name" />
+                    <Label htmlFor="name">Nama lengkap</Label>
+                    <Input id="name" name="name" placeholder="Nama kamu" />
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -102,7 +102,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="grid gap-2">
-                      <Label htmlFor="phone">Phone Number</Label>
+                      <Label htmlFor="phone">Nomor telepon</Label>
                       <Input
                         id="phone"
                         name="phone"
@@ -112,26 +112,26 @@ export default function ContactPage() {
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="subject">Subject</Label>
+                    <Label htmlFor="subject">Subjek</Label>
                     <Input
                       id="subject"
                       name="subject"
-                      placeholder="Example: Product consultation"
+                      placeholder="Contoh: Konsultasi produk"
                     />
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">Pesan</Label>
                     <textarea
                       id="message"
                       name="message"
-                      placeholder="Tell us what you need"
+                      placeholder="Ceritakan kebutuhan kamu"
                       className="min-h-28 w-full rounded-md border border-input bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
                     />
                   </div>
 
                   <Button type="button" className="w-full sm:w-fit">
-                    Send Message
+                    Kirim pesan
                   </Button>
                 </form>
               </CardContent>

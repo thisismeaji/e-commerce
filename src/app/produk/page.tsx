@@ -44,7 +44,7 @@ function ProductsContent() {
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
   const searchParams = useSearchParams();
-  const searchQuery = searchParams.get("search")?.trim() ?? "";
+  const searchQuery = searchParams.get("cari")?.trim() ?? "";
   const [pageIndex, setPageIndex] = React.useState(0);
   const filteredProducts = React.useMemo(() => {
     if (!searchQuery) return products;
@@ -80,7 +80,7 @@ function ProductsContent() {
       stock: product.stock,
       imageUrl: product.imageUrl,
     });
-    toast.success(`${product.name} has been added to your cart!`);
+    toast.success(`${product.name} berhasil ditambahkan ke keranjang.`);
   };
 
   const handleToggleFavorite = (product: typeof products[0]) => {
@@ -88,8 +88,8 @@ function ProductsContent() {
 
     toast.success(
       nextIsFavorite
-        ? `${product.name} added to favorites!`
-        : `${product.name} removed from favorites.`
+        ? `${product.name} ditambahkan ke favorit.`
+        : `${product.name} dihapus dari favorit.`
     );
   };
 
@@ -115,7 +115,7 @@ function ProductsContent() {
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {currentPageProducts.length ? currentPageProducts.map((product) => {
-              const productUrl = `/product/${getProductSlug(product.name)}`;
+              const productUrl = `/produk/${getProductSlug(product.name)}`;
               const imageUrl = product.imageUrl.replace("w=96", "w=480");
               const isAvailable =
                 product.status === "Active" && product.stock > 0;
@@ -157,7 +157,7 @@ function ProductsContent() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label="Add to Favorites"
+                      aria-label="Tambahkan ke favorit"
                       onClick={() => handleToggleFavorite(product)}
                     >
                       <HeartIcon
@@ -174,13 +174,13 @@ function ProductsContent() {
                       nativeButton={false}
                       render={<ProgressLink href={productUrl} />}
                     >
-                      {isAvailable ? "View Product" : "Unavailable"}
+                      {isAvailable ? "Lihat Produk" : "Tidak tersedia"}
                     </Button>
                     <Button
                       variant="outline"
                       size="icon"
                       disabled={!isAvailable}
-                      aria-label="Add to Cart"
+                      aria-label="Tambahkan ke keranjang"
                       onClick={() => handleAddToCart(product)}
                     >
                       <ShoppingCartIcon className="size-4" />
@@ -191,9 +191,9 @@ function ProductsContent() {
             }) : (
               <Card className="sm:col-span-2 lg:col-span-4">
                 <CardHeader>
-                  <CardTitle>No products found</CardTitle>
+                  <CardTitle>Produk tidak ditemukan</CardTitle>
                   <CardDescription>
-                    Try another keyword or clear the search field.
+                    Coba kata kunci lain atau kosongkan kolom pencarian.
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -203,11 +203,11 @@ function ProductsContent() {
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
             <p className="text-sm text-muted-foreground">
               {filteredProducts.length
-                ? `Showing ${pageIndex * PRODUCTS_PER_PAGE + 1}-${Math.min(
+                ? `Menampilkan ${pageIndex * PRODUCTS_PER_PAGE + 1}-${Math.min(
                     (pageIndex + 1) * PRODUCTS_PER_PAGE,
                     filteredProducts.length
-                  )} of ${filteredProducts.length} products`
-                : "Showing 0 products"}
+                  )} dari ${filteredProducts.length} produk`
+                : "Menampilkan 0 produk"}
             </p>
             <div className="flex items-center justify-center gap-2">
               <Button
@@ -216,7 +216,7 @@ function ProductsContent() {
                 onClick={() => setPageIndex(0)}
                 disabled={pageIndex === 0}
               >
-                <span className="sr-only">Go to first page</span>
+                <span className="sr-only">Ke halaman pertama</span>
                 <ChevronsLeftIcon className="size-4" />
               </Button>
               <Button
@@ -227,11 +227,11 @@ function ProductsContent() {
                 }
                 disabled={pageIndex === 0}
               >
-                <span className="sr-only">Go to previous page</span>
+                <span className="sr-only">Ke halaman sebelumnya</span>
                 <ChevronLeftIcon className="size-4" />
               </Button>
               <div className="px-2 text-sm font-medium">
-                Page {pageIndex + 1} of {pageCount}
+                Halaman {pageIndex + 1} dari {pageCount}
               </div>
               <Button
                 variant="outline"
@@ -243,7 +243,7 @@ function ProductsContent() {
                 }
                 disabled={pageIndex >= pageCount - 1}
               >
-                <span className="sr-only">Go to next page</span>
+                <span className="sr-only">Ke halaman berikutnya</span>
                 <ChevronRightIcon className="size-4" />
               </Button>
               <Button
@@ -252,7 +252,7 @@ function ProductsContent() {
                 onClick={() => setPageIndex(pageCount - 1)}
                 disabled={pageIndex >= pageCount - 1}
               >
-                <span className="sr-only">Go to last page</span>
+                <span className="sr-only">Ke halaman terakhir</span>
                 <ChevronsRightIcon className="size-4" />
               </Button>
             </div>

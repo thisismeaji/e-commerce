@@ -44,7 +44,7 @@ export default async function BlogPostPage({
           </Badge>
           <h1 className="text-3xl font-semibold">{article.title}</h1>
           <p className="text-muted-foreground">
-            Written by {article.author} - {article.views} views - Created{" "}
+            Ditulis oleh {article.author} - {article.views} dilihat - Dibuat{" "}
             {article.createdAt}
           </p>
         </div>
@@ -61,17 +61,16 @@ export default async function BlogPostPage({
           <CardHeader>
             <CardTitle>{article.title}</CardTitle>
             <CardDescription>
-              Dummy article from dashboard blog data.
+              Artikel contoh dari data artikel dashboard.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4 text-muted-foreground">
             <p>
-              This is a single post page for the blog article. The content is
-              still dummy copy and can be replaced with article content from
-              the database later.
+              Ini adalah halaman detail untuk artikel. Kontennya masih berupa
+              teks contoh dan bisa diganti dengan konten dari database nanti.
             </p>
             <p>
-              Article status: {article.status}. Last updated on{" "}
+              Status artikel: {article.status}. Terakhir diperbarui pada{" "}
               {article.updatedAt}.
             </p>
           </CardContent>
