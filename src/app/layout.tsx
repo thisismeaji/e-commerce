@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { NavigationProgressProvider } from "@/components/navigation-progress";
-import { PublicNavigation } from "@/components/public-navigation";
-import { PublicFooter } from "@/components/public-footer";
-import { CartProvider } from "@/components/cart-context";
-import { FavoriteProvider } from "@/components/favorite-context";
+import { PublicProviders } from "@/components/public-providers";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
@@ -25,16 +22,10 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <NavigationProgressProvider>
-          <CartProvider>
-            <FavoriteProvider>
-              <PublicNavigation />
-              {children}
-              <PublicFooter />
-            </FavoriteProvider>
-          </CartProvider>
+          <PublicProviders>{children}</PublicProviders>
         </NavigationProgressProvider>
         <Toaster />
-        <SpeedInsights />
+        {process.env.NODE_ENV === "production" ? <SpeedInsights /> : null}
       </body>
     </html>
   );

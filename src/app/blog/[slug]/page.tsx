@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -49,11 +50,12 @@ export default async function BlogPostPage({
         </div>
 
         <Card>
-          <img
+          <Image
             src={imageUrl}
             alt={article.title}
-            decoding="async"
-            fetchPriority="high"
+            width={960}
+            height={540}
+            priority
             className="aspect-video w-full object-cover"
           />
           <CardHeader>

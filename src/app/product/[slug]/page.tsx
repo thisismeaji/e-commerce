@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 import { ProgressLink } from "@/components/navigation-progress";
 import { Badge } from "@/components/ui/badge";
@@ -39,11 +40,12 @@ export default async function ProductCheckoutPage({
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 py-6 sm:p-6 lg:p-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           <Card>
-            <img
+            <Image
               src={imageUrl}
               alt={product.name}
-              decoding="async"
-              fetchPriority="high"
+              width={960}
+              height={960}
+              priority
               className="aspect-square w-full object-cover sm:aspect-video lg:aspect-square"
             />
           </Card>

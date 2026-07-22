@@ -1,6 +1,7 @@
 "use client";
 
 import { HeartIcon, ShoppingCartIcon } from "lucide-react";
+import Image from "next/image";
 import { toast } from "sonner";
 
 import { useCart } from "@/components/cart-context";
@@ -82,11 +83,12 @@ export default function FavoritesPage() {
 
               return (
                 <Card key={product.id}>
-                  <img
+                  <Image
                     src={imageUrl}
                     alt={product.name}
+                    width={480}
+                    height={480}
                     loading="lazy"
-                    decoding="async"
                     className="aspect-square w-full object-cover"
                   />
                   <CardHeader className="gap-2">

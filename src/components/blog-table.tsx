@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { toast } from "sonner";
 
 import { TableRowActions } from "@/components/table-row-actions";
@@ -63,9 +64,11 @@ export function BlogTable({ articles }: { articles: BlogArticle[] }) {
                 <TableRow key={article._id ?? article.no}>
                   <TableCell>{article.no}</TableCell>
                   <TableCell>
-                    <img
+                    <Image
                       src={article.thumbnail}
                       alt=""
+                      width={40}
+                      height={40}
                       className="size-10 rounded-md object-cover"
                     />
                   </TableCell>

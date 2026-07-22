@@ -1,10 +1,9 @@
 "use client";
 
-import { CommandIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 
+import { CallToAction } from "@/components/call-to-action";
 import { ProgressLink } from "@/components/navigation-progress";
-import { Button } from "@/components/ui/button";
 
 const footerSections = [
   {
@@ -62,23 +61,10 @@ export function PublicFooter() {
   }
 
   return (
-    <footer className="border-t">
+    <footer>
       <div className="mx-auto flex w-full max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 py-10 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="flex max-w-sm flex-col gap-3">
-            <ProgressLink href="/" className="flex items-center gap-2">
-              <CommandIcon className="size-5" />
-              <span className="text-base font-semibold">E-Commerce</span>
-            </ProgressLink>
-            <p className="text-sm text-muted-foreground">
-              Katalog produk sederhana untuk menemukan pilihan favorit,
-              menyimpan item, dan checkout dengan alur yang rapi.
-            </p>
-          </div>
-
-          <Button nativeButton={false} render={<ProgressLink href="/produk" />}>
-            Lihat produk
-          </Button>
+        <div className="py-10">
+          <CallToAction />
         </div>
 
         <div className="grid gap-8 border-t py-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">

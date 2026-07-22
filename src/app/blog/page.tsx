@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { ProgressLink } from "@/components/navigation-progress";
 import {
   Card,
@@ -43,11 +45,12 @@ export default function BlogPage() {
               return (
                 <Card key={article.no} className="pt-0">
                   <ProgressLink href={articleUrl}>
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={article.title}
+                      width={640}
+                      height={360}
                       loading="lazy"
-                      decoding="async"
                       className="aspect-video w-full object-cover"
                     />
                   </ProgressLink>

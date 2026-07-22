@@ -2,6 +2,7 @@
 
 import { HeartIcon, SearchIcon, ShoppingCartIcon } from "lucide-react";
 import * as React from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
@@ -117,11 +118,12 @@ function SearchContent() {
 
               return (
                 <Card key={product.id}>
-                  <img
+                  <Image
                     src={imageUrl}
                     alt={product.name}
+                    width={480}
+                    height={480}
                     loading="lazy"
-                    decoding="async"
                     className="aspect-square w-full object-cover"
                   />
                   <CardHeader className="gap-2">

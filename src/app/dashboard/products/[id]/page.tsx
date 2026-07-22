@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 import { ProgressLink } from "@/components/navigation-progress";
 import { Badge } from "@/components/ui/badge";
@@ -51,11 +52,12 @@ export default async function ProductDetailPage({
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Card>
-          <img
+          <Image
             src={imageUrl}
             alt={product.name}
+            width={720}
+            height={405}
             loading="lazy"
-            decoding="async"
             className="aspect-video w-full object-cover"
           />
           <CardHeader>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -130,9 +131,11 @@ export function ProductsTable({ products }: { products: Product[] }) {
                   <TableCell>{product.id}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src={product.imageUrl}
                         alt=""
+                        width={40}
+                        height={40}
                         className="size-10 rounded-md object-cover"
                       />
                       <span className="font-medium">{product.name}</span>

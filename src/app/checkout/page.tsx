@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useCart } from "@/components/cart-context";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
@@ -159,9 +160,11 @@ export default function CartCheckoutPage() {
                   const imageUrl = item.imageUrl.replace("w=96", "w=480");
                   return (
                     <div key={item.id} className="flex gap-4">
-                      <img
+                      <Image
                         src={imageUrl}
                         alt={item.name}
+                        width={64}
+                        height={64}
                         className="size-16 rounded-md object-cover"
                       />
                       <div className="flex flex-1 flex-col gap-0.5 min-w-0">

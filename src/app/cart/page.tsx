@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useCart } from "@/components/cart-context";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
@@ -115,11 +116,12 @@ export default function CartPage() {
               return (
                 <Card key={item.id} className="overflow-visible">
                   <CardContent className="flex gap-4 p-4">
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={item.name}
+                      width={96}
+                      height={96}
                       loading="lazy"
-                      decoding="async"
                       className="size-20 rounded-md object-cover sm:size-24 animate-fade-in"
                     />
                     <div className="flex flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-start">
