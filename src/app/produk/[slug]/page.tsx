@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 
-import { ProgressLink } from "@/components/navigation-progress";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProductActions } from "./product-actions";
 import {
@@ -12,10 +10,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  formatCurrency,
-  getProductBySlug,
-} from "@/lib/dashboard-dummy-data";
+import { Badge } from "@/components/ui/badge";
+import { formatCurrency } from "@/lib/dashboard-dummy-data";
+import { getProductBySlugFromDb } from "@/lib/products-db";
+
+export const dynamic = "force-dynamic";
 
 export default async function ProductCheckoutPage({
   params,
@@ -23,13 +22,14 @@ export default async function ProductCheckoutPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlugFromDb(slug);
 
   if (!product) {
     notFound();
   }
 
-  const imageUrl = product.imageUrl.replace("w=96", "w=960");
+  const imageUrl = getDisplayImageUrl(product.imageUrl);
+  const galleryImageUrls = getGalleryImageUrls(product.galleryImageUrls);
   const isAvailable = product.status === "Active" && product.stock > 0;
   const subtotal = product.price;
   const shipping = 5;
@@ -39,6 +39,7 @@ export default async function ProductCheckoutPage({
     <main className="flex min-h-screen flex-col bg-background">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 py-6 sm:p-6 lg:p-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="flex flex-col gap-4">
           <Card>
             <Image
               src={imageUrl}
@@ -49,6 +50,30 @@ export default async function ProductCheckoutPage({
               className="aspect-square w-full object-cover sm:aspect-video lg:aspect-square"
             />
           </Card>
+          {galleryImageUrls.length ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Galeri Produk</CardTitle>
+                <CardDescription>Gambar tambahan produk.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {galleryImageUrls.map((galleryImageUrl, index) => (
+                    <Image
+                      key={`${galleryImageUrl}-${index}`}
+                      src={getDisplayImageUrl(galleryImageUrl)}
+                      alt={`${product.name} ${index + 1}`}
+                      width={240}
+                      height={240}
+                      loading="lazy"
+                      className="aspect-square w-full rounded-md object-cover"
+                    />
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+          </div>
 
           <div className="flex flex-col gap-4">
             <Card>
@@ -135,4 +160,14 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
       <span className="font-medium">{value}</span>
     </div>
   );
+}
+
+function getDisplayImageUrl(imageUrl: string) {
+  return imageUrl.startsWith("data:")
+    ? imageUrl
+    : imageUrl.replace("w=96", "w=960");
+}
+
+function getGalleryImageUrls(galleryImageUrls?: string[]) {
+  return (galleryImageUrls ?? []).filter(Boolean);
 }

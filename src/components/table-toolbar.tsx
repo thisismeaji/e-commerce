@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { ProgressLink } from "@/components/navigation-progress";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,21 +26,22 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, Columns3Icon, PlusIcon } from "lucide-react";
 import { toast } from "sonner";
 
-type FormType = "product" | "order" | "user" | "customer" | "blog";
+type FormType = "product" | "category" | "order" | "user" | "customer" | "blog";
 
 export function getStatusLabel(status: string) {
   const labels: Record<string, string> = {
@@ -73,9 +75,11 @@ type AddFormField = {
   description?: string;
   type?: React.HTMLInputTypeAttribute | "textarea" | "select";
   options?: string[];
+  multiple?: boolean;
+  required?: boolean;
 };
 
-type SelectValues = Record<string, string>;
+type FieldValues = Record<string, string>;
 
 const formConfigs: Record<
   FormType,
@@ -96,14 +100,37 @@ const formConfigs: Record<
         type: "file",
       },
       {
+        name: "galleryImages",
+        label: "Gallery Images",
+        description: "Upload additional product images",
+        type: "file",
+        multiple: true,
+      },
+      {
         name: "name",
         label: "Product Name",
         placeholder: "Product name",
       },
       {
+        name: "slug",
+        label: "Slug",
+        placeholder: "product-slug",
+      },
+      {
         name: "category",
         label: "Category",
-        placeholder: "Product category",
+        placeholder: "Select category",
+        type: "select",
+        options: [
+          "Apparel",
+          "Accessories",
+          "Home",
+          "Footwear",
+          "Electronics",
+          "Kitchen",
+          "Lifestyle",
+          "Travel",
+        ],
       },
       {
         name: "price",
@@ -118,16 +145,58 @@ const formConfigs: Record<
         type: "number",
       },
       {
-        name: "status",
-        label: "Status",
-        type: "select",
-        options: ["Active", "Draft", "Out of Stock"],
-      },
-      {
         name: "description",
         label: "Description",
         placeholder: "Short product description",
         type: "textarea",
+      },
+      {
+        name: "metaTitle",
+        label: "Title Tag",
+        placeholder: "Title Tag",
+        required: false,
+      },
+      {
+        name: "metaDescription",
+        label: "Meta Description",
+        placeholder: "Meta Description",
+        type: "textarea",
+        required: false,
+      },
+    ],
+  },
+  category: {
+    title: "Add Category",
+    description: "Create a new product category.",
+    fields: [
+      {
+        name: "name",
+        label: "Category Name",
+        placeholder: "Category name",
+      },
+      {
+        name: "slug",
+        label: "Slug",
+        placeholder: "category-slug",
+      },
+      {
+        name: "status",
+        label: "Status",
+        type: "select",
+        options: ["Active", "Inactive"],
+      },
+      {
+        name: "metaTitle",
+        label: "Title Tag",
+        placeholder: "Title Tag",
+        required: false,
+      },
+      {
+        name: "metaDescription",
+        label: "Meta Description",
+        placeholder: "Meta Description",
+        type: "textarea",
+        required: false,
       },
     ],
   },
@@ -244,40 +313,116 @@ export function TableToolbar({
   addLabel,
   formType,
   addHref,
+  categoryOptions = [],
   tabs = ["Tabs 1", "Tabs 2", "Tabs 3", "Tabs 4"],
 }: {
   columns: string[];
   addLabel: string;
   formType: FormType;
   addHref?: string;
+  categoryOptions?: string[];
   tabs?: string[];
 }) {
-  const formConfig = formConfigs[formType];
+  const formConfig = getFormConfig(formType, categoryOptions);
+  const router = useRouter();
+  const dialogSizeClassName =
+    formType === "product"
+      ? "h-[560px] max-h-[calc(100dvh-6rem)]"
+      : "max-h-[calc(100dvh-4rem)]";
   const [isOpen, setIsOpen] = React.useState(false);
   const [isPending, setIsPending] = React.useState(false);
-  const [selectValues, setSelectValues] = React.useState<SelectValues>({});
+  const [fieldValues, setFieldValues] = React.useState<FieldValues>({});
+  const [imagePreviewUrl, setImagePreviewUrl] = React.useState<string | null>(
+    null
+  );
 
   React.useEffect(() => {
-    if (!isOpen) {
-      setSelectValues({});
+    return () => {
+      if (imagePreviewUrl) {
+        URL.revokeObjectURL(imagePreviewUrl);
+      }
+    };
+  }, [imagePreviewUrl]);
+
+  function handleOpenChange(open: boolean) {
+    setIsOpen(open);
+
+    if (!open) {
+      resetAddFormState();
     }
-  }, [isOpen]);
+  }
+
+  function resetAddFormState() {
+    setFieldValues({});
+    setImagePreviewUrl((current) => {
+      if (current) {
+        URL.revokeObjectURL(current);
+      }
+
+      return null;
+    });
+  }
+
+  function handleFieldValueChange(name: string, value: string | null) {
+    const nextValue = value ?? "";
+
+    setFieldValues((current) => {
+      if (
+        (formType === "category" || formType === "product") &&
+        name === "name"
+      ) {
+        const currentSlug = current.slug ?? "";
+        const previousAutoSlug = getSlug(current.name ?? "");
+        const shouldUpdateSlug =
+          !currentSlug || currentSlug === previousAutoSlug;
+
+        return {
+          ...current,
+          name: nextValue,
+          slug: shouldUpdateSlug ? getSlug(nextValue) : currentSlug,
+        };
+      }
+
+      return {
+        ...current,
+        [name]: nextValue,
+      };
+    });
+  }
+
+  function handleFileValueChange(name: string, files: FileList | null) {
+    if (formType !== "product" || name !== "image") return;
+
+    const image = files?.[0];
+
+    setImagePreviewUrl((current) => {
+      if (current) {
+        URL.revokeObjectURL(current);
+      }
+
+      return image && image.type.startsWith("image/")
+        ? URL.createObjectURL(image)
+        : null;
+    });
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsPending(true);
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const data: Record<string, unknown> = Object.fromEntries(
       formData.entries()
     );
 
-    for (const [name, value] of Object.entries(selectValues)) {
+    for (const [name, value] of Object.entries(fieldValues)) {
       data[name] = value;
     }
 
     const image = data.image;
     if (image instanceof File && image.size > 0) {
+      data.imageUrl = await readFileAsDataUrl(image);
       data.image = {
         name: image.name,
         size: image.size,
@@ -285,6 +430,46 @@ export function TableToolbar({
       };
     } else {
       delete data.image;
+    }
+
+    const galleryImages = formData.getAll("galleryImages");
+    const uploadedGalleryImages = galleryImages
+      .filter((image): image is File => image instanceof File && image.size > 0)
+      .map((image) => ({
+        name: image.name,
+        size: image.size,
+        type: image.type,
+      }));
+    const galleryImageUrls = await Promise.all(
+      galleryImages
+        .filter((image): image is File => image instanceof File && image.size > 0)
+        .map(readFileAsDataUrl)
+    );
+
+    if (uploadedGalleryImages.length) {
+      data.galleryImages = uploadedGalleryImages;
+      data.galleryImageUrls = galleryImageUrls;
+    } else {
+      delete data.galleryImages;
+      delete data.galleryImageUrls;
+    }
+
+    if (formType === "product") {
+      const name = String(data.name ?? "");
+      const slug = String(data.slug ?? "").trim() || getSlug(name);
+
+      data.slug = slug;
+      data.status = "Active";
+    }
+
+    if (formType === "category") {
+      const name = String(data.name ?? "");
+      const slug = String(data.slug ?? "").trim() || getSlug(name);
+
+      data.slug = slug;
+      data.productCount = 0;
+      data.status = data.status || "Active";
+      data.createdDate = new Date().toISOString().slice(0, 10);
     }
 
     const response = await fetch("/api/dashboard-records", {
@@ -306,8 +491,10 @@ export function TableToolbar({
       return;
     }
 
-    event.currentTarget.reset();
+    form.reset();
     setIsOpen(false);
+    resetAddFormState();
+    router.refresh();
     toast.success(result?.message ?? "Data saved successfully.");
   }
 
@@ -363,50 +550,78 @@ export function TableToolbar({
             {addLabel}
           </Button>
         ) : (
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger
+          <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+            <DialogTrigger
               render={
                 <Button size="sm" className="w-full md:w-auto" />
               }
             >
               <PlusIcon />
               {addLabel}
-            </SheetTrigger>
-            <SheetContent className="overflow-y-auto sm:max-w-md">
-              <SheetHeader>
-                <SheetTitle>{formConfig.title}</SheetTitle>
-                <SheetDescription>{formConfig.description}</SheetDescription>
-              </SheetHeader>
+            </DialogTrigger>
+            <DialogContent
+              className={cn(dialogSizeClassName, "gap-0 sm:max-w-2xl")}
+            >
+              <DialogHeader>
+                <DialogTitle>{formConfig.title}</DialogTitle>
+                <DialogDescription>{formConfig.description}</DialogDescription>
+              </DialogHeader>
               <form
-                className="flex flex-1 flex-col"
+                className="flex min-h-0 flex-1 flex-col overflow-hidden"
                 onSubmit={handleSubmit}
               >
-                <FieldGroup className="gap-4 px-4">
-                  {formConfig.fields.map((field) => (
-                    <AddFormField
-                      key={field.name}
-                      field={field}
-                      value={selectValues[field.name]}
-                      onValueChange={(value) =>
-                        setSelectValues((current) => ({
-                          ...current,
-                          [field.name]: value ?? "",
-                        }))
-                      }
-                    />
-                  ))}
-                </FieldGroup>
-                <SheetFooter>
+                <ScrollArea className="min-h-0 flex-1">
+                  <FieldGroup className="grid gap-4 px-0 py-4 sm:grid-cols-2">
+                    {formConfig.fields.map((field) => (
+                      <AddFormField
+                        key={field.name}
+                        field={field}
+                        className={getAddFieldClassName(field)}
+                        value={fieldValues[field.name]}
+                        onFileValueChange={(files) =>
+                          handleFileValueChange(field.name, files)
+                        }
+                        onValueChange={(value) =>
+                          handleFieldValueChange(field.name, value)
+                        }
+                      />
+                    ))}
+                    {formType === "product" ? (
+                      <SearchPreview
+                        values={fieldValues}
+                        defaultTitle="Product Name"
+                        defaultDescription="Short product description"
+                        pathPrefix="product"
+                        slugSource="slug"
+                        titleSource="metaTitle"
+                        descriptionSource="metaDescription"
+                        imagePreviewUrl={imagePreviewUrl}
+                      />
+                    ) : null}
+                    {formType === "category" ? (
+                      <SearchPreview
+                        values={fieldValues}
+                        defaultTitle="Title Tag"
+                        defaultDescription="Meta Description"
+                        pathPrefix="category"
+                        slugSource="slug"
+                        titleSource="metaTitle"
+                        descriptionSource="metaDescription"
+                      />
+                    ) : null}
+                  </FieldGroup>
+                </ScrollArea>
+                <DialogFooter className="shrink-0">
                   <Button type="submit" disabled={isPending}>
                     {isPending ? "Saving..." : "Save"}
                   </Button>
-                  <SheetClose render={<Button type="button" variant="outline" />}>
+                  <DialogClose render={<Button type="button" variant="outline" />}>
                     Cancel
-                  </SheetClose>
-                </SheetFooter>
+                  </DialogClose>
+                </DialogFooter>
               </form>
-            </SheetContent>
-          </Sheet>
+            </DialogContent>
+          </Dialog>
         )}
       </div>
     </div>
@@ -415,17 +630,21 @@ export function TableToolbar({
 
 function AddFormField({
   field,
+  className,
   value,
   onValueChange,
+  onFileValueChange,
 }: {
   field: AddFormField;
+  className?: string;
   value?: string;
   onValueChange: (value: string | null) => void;
+  onFileValueChange?: (files: FileList | null) => void;
 }) {
   const fieldId = `add-${field.name}`;
 
   return (
-    <Field>
+    <Field className={className}>
       <FieldLabel htmlFor={fieldId}>{field.label}</FieldLabel>
       {field.type === "select" ? (
         <Select
@@ -454,9 +673,30 @@ function AddFormField({
           id={fieldId}
           name={field.name}
           placeholder={field.placeholder}
+          value={value ?? ""}
+          required={field.required ?? false}
+          onChange={(event) => onValueChange(event.target.value)}
           className={cn(
             "min-h-24 w-full rounded-md border border-input bg-transparent px-2.5 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
           )}
+        />
+      ) : field.type === "file" ? (
+        <input
+          id={fieldId}
+          name={field.name}
+          type="file"
+          accept="image/*"
+          placeholder={field.placeholder}
+          multiple={field.multiple === true}
+          className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+          onChange={(event) => {
+            onFileValueChange?.(event.target.files);
+            onValueChange(
+              Array.from(event.target.files ?? [])
+                .map((file) => file.name)
+                .join(", ")
+            );
+          }}
         />
       ) : (
         <Input
@@ -464,7 +704,9 @@ function AddFormField({
           name={field.name}
           type={field.type ?? "text"}
           placeholder={field.placeholder}
-          required={field.type !== "file"}
+          value={value ?? ""}
+          required={field.required ?? true}
+          onChange={(event) => onValueChange(event.target.value)}
         />
       )}
       {field.description ? (
@@ -472,4 +714,104 @@ function AddFormField({
       ) : null}
     </Field>
   );
+}
+
+function getAddFieldClassName(field: AddFormField) {
+  if (field.type === "file" || field.type === "textarea") {
+    return "sm:col-span-2";
+  }
+
+  return undefined;
+}
+
+function getFormConfig(formType: FormType, categoryOptions: string[]) {
+  const formConfig = formConfigs[formType];
+
+  if (formType !== "product") {
+    return formConfig;
+  }
+
+  return {
+    ...formConfig,
+    fields: formConfig.fields.map((field) =>
+      field.name === "category"
+        ? {
+            ...field,
+            options: categoryOptions,
+          }
+        : field
+    ),
+  };
+}
+
+function SearchPreview({
+  values,
+  defaultTitle,
+  defaultDescription,
+  pathPrefix,
+  slugSource,
+  titleSource = "name",
+  descriptionSource = "description",
+  imagePreviewUrl,
+}: {
+  values: FieldValues;
+  defaultTitle: string;
+  defaultDescription: string;
+  pathPrefix: string;
+  slugSource: string;
+  titleSource?: string;
+  descriptionSource?: string;
+  imagePreviewUrl?: string | null;
+}) {
+  const title = values[titleSource] || values.name || defaultTitle;
+  const description = values[descriptionSource] || defaultDescription;
+  const slug =
+    values[slugSource] ||
+    getSlug(values.name ?? "") ||
+    `${pathPrefix}-slug`;
+
+  return (
+    <div className="flex flex-col gap-3 sm:col-span-2">
+      <div className="text-sm font-medium">Search Preview</div>
+      <div className="rounded-md border p-4">
+        <div className="flex gap-3">
+          <div className="min-w-0">
+            <div className="text-sm text-muted-foreground">
+              example.com/{pathPrefix}/{slug}
+            </div>
+            <div className="mt-1 text-base font-medium text-primary">
+              {title}
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {description}
+            </p>
+          </div>
+          {imagePreviewUrl ? (
+            <div
+              aria-label="Product image preview"
+              className="size-16 shrink-0 rounded-md border bg-cover bg-center"
+              style={{ backgroundImage: `url(${imagePreviewUrl})` }}
+            />
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function getSlug(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function readFileAsDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
 }

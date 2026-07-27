@@ -1,5 +1,6 @@
 export type Product = {
   id: string;
+  slug?: string;
   name: string;
   category: string;
   price: number;
@@ -7,6 +8,7 @@ export type Product = {
   status: "Active" | "Draft" | "Out of Stock";
   createdDate: string;
   imageUrl: string;
+  galleryImageUrls?: string[];
 };
 
 export type Customer = {
@@ -43,6 +45,19 @@ export type BlogArticle = {
   status: "Published" | "Draft" | "Archived";
   createdAt: string;
   updatedAt: string;
+};
+
+export type Category = {
+  _id?: string;
+  id: string;
+  name: string;
+  slug: string;
+  productCount: number;
+  status: "Active" | "Inactive";
+  createdDate: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
 };
 
 const productCatalogBase: Product[] = [

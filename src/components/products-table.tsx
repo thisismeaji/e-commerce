@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -68,7 +69,14 @@ const productFields: RecordField<Product>[] = [
 
 const ROWS_PER_PAGE = 10;
 
-export function ProductsTable({ products }: { products: Product[] }) {
+export function ProductsTable({
+  products,
+  categoryOptions,
+}: {
+  products: Product[];
+  categoryOptions: string[];
+}) {
+  const router = useRouter();
   const [records, setRecords] = React.useState(products);
   const [pageIndex, setPageIndex] = React.useState(0);
   const [selectedRecord, setSelectedRecord] = React.useState<Product | null>(
@@ -77,14 +85,11 @@ export function ProductsTable({ products }: { products: Product[] }) {
   const [sheetMode, setSheetMode] = React.useState<"view" | "edit">("view");
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const pageCount = Math.max(1, Math.ceil(records.length / ROWS_PER_PAGE));
+  const currentPageIndex = Math.min(pageIndex, pageCount - 1);
   const paginatedRecords = records.slice(
-    pageIndex * ROWS_PER_PAGE,
-    (pageIndex + 1) * ROWS_PER_PAGE
+    currentPageIndex * ROWS_PER_PAGE,
+    (currentPageIndex + 1) * ROWS_PER_PAGE
   );
-
-  React.useEffect(() => {
-    setPageIndex((current) => Math.min(current, pageCount - 1));
-  }, [pageCount]);
 
   function openRecord(record: Product, mode: "view" | "edit") {
     setSelectedRecord(record);
@@ -101,11 +106,30 @@ export function ProductsTable({ products }: { products: Product[] }) {
     toast.success("Product updated.");
   }
 
-  function deleteRecord(record: Product) {
+  async function deleteRecord(record: Product) {
+    const response = await fetch(
+      `/api/dashboard-records?type=product&id=${encodeURIComponent(record.id)}`,
+      {
+        method: "DELETE",
+      }
+    );
+    const result = (await response.json().catch(() => null)) as {
+      message?: string;
+    } | null;
+
+    if (!response.ok) {
+      toast.error(result?.message ?? "Failed to delete product.");
+      return;
+    }
+
     setRecords((current) =>
       current.filter((currentRecord) => currentRecord.id !== record.id)
     );
-    toast.success("Product deleted.");
+    setPageIndex((current) =>
+      Math.min(current, Math.max(0, Math.ceil((records.length - 1) / ROWS_PER_PAGE) - 1))
+    );
+    router.refresh();
+    toast.success(result?.message ?? "Product deleted.");
   }
 
   return (
@@ -114,6 +138,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
         columns={productTableHeaders}
         addLabel="Add Product"
         formType="product"
+        categoryOptions={categoryOptions}
       />
       <div className="overflow-x-auto rounded-lg border">
         <Table className="min-w-[960px]">
@@ -132,7 +157,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <Image
-                        src={product.imageUrl}
+                        src={getDisplayImageUrl(product.imageUrl)}
                         alt=""
                         width={40}
                         height={40}
@@ -157,7 +182,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                         },
                         {
                           ...productActions[1],
-                          href: `/produk/${getProductSlug(product.name)}`,
+                          href: `/produk/${product.slug ?? getProductSlug(product.name)}`,
                         },
                         {
                           ...productActions[2],
@@ -183,8 +208,8 @@ export function ProductsTable({ products }: { products: Product[] }) {
       </div>
       <div className="flex flex-col items-center gap-3 px-2 text-center sm:flex-row sm:justify-between sm:text-left">
         <p className="text-sm text-muted-foreground">
-          Showing {pageIndex * ROWS_PER_PAGE + 1}-
-          {Math.min((pageIndex + 1) * ROWS_PER_PAGE, records.length)} of{" "}
+          Showing {records.length ? currentPageIndex * ROWS_PER_PAGE + 1 : 0}-
+          {Math.min((currentPageIndex + 1) * ROWS_PER_PAGE, records.length)} of{" "}
           {records.length} products
         </p>
         <div className="flex items-center justify-center gap-2">
@@ -192,7 +217,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
             variant="outline"
             size="icon"
             onClick={() => setPageIndex(0)}
-            disabled={pageIndex === 0}
+            disabled={currentPageIndex === 0}
           >
             <span className="sr-only">Go to first page</span>
             <ChevronsLeftIcon className="size-4" />
@@ -201,13 +226,13 @@ export function ProductsTable({ products }: { products: Product[] }) {
             variant="outline"
             size="icon"
             onClick={() => setPageIndex((current) => Math.max(current - 1, 0))}
-            disabled={pageIndex === 0}
+            disabled={currentPageIndex === 0}
           >
             <span className="sr-only">Go to previous page</span>
             <ChevronLeftIcon className="size-4" />
           </Button>
           <div className="px-2 text-sm font-medium">
-            Page {pageIndex + 1} of {pageCount}
+            Page {currentPageIndex + 1} of {pageCount}
           </div>
           <Button
             variant="outline"
@@ -215,7 +240,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
             onClick={() =>
               setPageIndex((current) => Math.min(current + 1, pageCount - 1))
             }
-            disabled={pageIndex >= pageCount - 1}
+            disabled={currentPageIndex >= pageCount - 1}
           >
             <span className="sr-only">Go to next page</span>
             <ChevronRightIcon className="size-4" />
@@ -224,7 +249,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
             variant="outline"
             size="icon"
             onClick={() => setPageIndex(pageCount - 1)}
-            disabled={pageIndex >= pageCount - 1}
+            disabled={currentPageIndex >= pageCount - 1}
           >
             <span className="sr-only">Go to last page</span>
             <ChevronsRightIcon className="size-4" />
@@ -247,4 +272,10 @@ export function ProductsTable({ products }: { products: Product[] }) {
       />
     </div>
   );
+}
+
+function getDisplayImageUrl(imageUrl: string) {
+  return imageUrl.startsWith("data:")
+    ? imageUrl
+    : imageUrl.replace("w=96", "w=480");
 }

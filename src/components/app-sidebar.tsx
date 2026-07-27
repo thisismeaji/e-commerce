@@ -16,7 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, PackageIcon, ChartBarIcon, ShoppingCartIcon, UserIcon, UserRoundIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, CommandIcon } from "lucide-react"
+import { LayoutDashboardIcon, PackageIcon, ChartBarIcon, ShoppingCartIcon, UserIcon, UserRoundIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, CommandIcon, TagsIcon } from "lucide-react"
 
 const data = {
   user: {
@@ -38,6 +38,14 @@ const data = {
       url: "/dashboard/products",
       icon: (
         <PackageIcon
+        />
+      ),
+    },
+    {
+      title: "Categories",
+      url: "/dashboard/categories",
+      icon: (
+        <TagsIcon
         />
       ),
     },

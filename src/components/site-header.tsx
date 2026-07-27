@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation"
 const pageNames: Record<string, string> = {
   "/dashboard": "Dashboard",
   "/dashboard/products": "Products",
+  "/dashboard/categories": "Categories",
   "/dashboard/analytics": "Analytics",
   "/dashboard/customers": "Customer",
   "/dashboard/blog": "Blog",

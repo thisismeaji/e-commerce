@@ -5,23 +5,42 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { getMongoDb } from "@/lib/mongodb";
 
-const imageSchema = z
-  .object({
-    name: z.string(),
-    size: z.number(),
-    type: z.string(),
-  })
-  .optional();
+const imageMetadataSchema = z.object({
+  name: z.string(),
+  size: z.number(),
+  type: z.string(),
+});
+
+const imageSchema = imageMetadataSchema.optional();
+const dataUrlSchema = z
+  .string()
+  .regex(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "Image must be a data URL.");
 
 const schemas = {
   product: z.object({
     image: imageSchema,
+    galleryImages: z.array(imageMetadataSchema).optional(),
+    imageUrl: dataUrlSchema.optional(),
+    galleryImageUrls: z.array(dataUrlSchema).optional(),
     name: z.string().trim().min(1, "Product name is required."),
+    slug: z.string().trim().min(1, "Slug is required."),
     category: z.string().trim().min(1, "Category is required."),
     price: z.coerce.number().nonnegative("Price must be zero or greater."),
     stock: z.coerce.number().int().nonnegative("Stock must be zero or greater."),
     status: z.enum(["Active", "Draft", "Out of Stock"]),
     description: z.string().trim().optional(),
+    metaTitle: z.string().trim().optional(),
+    metaDescription: z.string().trim().optional(),
+  }),
+  category: z.object({
+    name: z.string().trim().min(1, "Category name is required."),
+    slug: z.string().trim().min(1, "Slug is required."),
+    productCount: z.coerce.number().int().nonnegative().default(0),
+    status: z.enum(["Active", "Inactive"]).default("Active"),
+    createdDate: z.string().trim().min(1, "Created date is required."),
+    metaTitle: z.string().trim().optional(),
+    metaDescription: z.string().trim().optional(),
+    metaKeywords: z.string().trim().optional(),
   }),
   order: z.object({
     customer: z.string().trim().min(1, "Customer is required."),
@@ -75,6 +94,7 @@ const schemas = {
 
 const collectionNames = {
   product: "products",
+  category: "categories",
   order: "orders",
   user: "dashboardUser",
   customer: "customers",
@@ -83,6 +103,7 @@ const collectionNames = {
 
 const requestSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("product"), data: schemas.product }),
+  z.object({ type: z.literal("category"), data: schemas.category }),
   z.object({ type: z.literal("order"), data: schemas.order }),
   z.object({ type: z.literal("user"), data: schemas.user }),
   z.object({ type: z.literal("customer"), data: schemas.customer }),
@@ -227,4 +248,44 @@ export async function PUT(request: Request) {
   }
 
   return NextResponse.json({ message: "Data updated successfully." });
+}
+
+export async function DELETE(request: Request) {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user) {
+    return NextResponse.json({ message: "Unauthorized." }, { status: 401 });
+  }
+
+  const { searchParams } = new URL(request.url);
+  const type = searchParams.get("type");
+  const id = searchParams.get("id");
+
+  if (!type || !(type in collectionNames)) {
+    return NextResponse.json(
+      { message: "Record type is not valid." },
+      { status: 400 }
+    );
+  }
+
+  if (!id || !ObjectId.isValid(id)) {
+    return NextResponse.json(
+      { message: "Record id is not valid." },
+      { status: 400 }
+    );
+  }
+
+  const db = await getMongoDb();
+  const result = await db
+    .collection(collectionNames[type as keyof typeof collectionNames])
+    .deleteOne({ _id: new ObjectId(id) });
+
+  if (!result.deletedCount) {
+    return NextResponse.json(
+      { message: "Record not found." },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json({ message: "Data deleted successfully." });
 }
